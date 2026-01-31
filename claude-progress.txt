@@ -1,0 +1,33 @@
+# Project: Bookstrap
+# Created: 2026-01-31
+# Total Features: 140
+# Tech Stack: SurrealDB, Python 3.10+, Bash, Docker
+
+## Assumptions Made
+- SurrealDB will be run via Docker for consistency across environments
+- Python 3.10+ required for modern typing features
+- Gemini text-embedding-004 as default embedding provider (768 dimensions)
+- Tavily as default research/search provider
+- Markdown as primary manuscript format
+- Git auto-commit enabled after each task by default
+- Framework-agnostic design - LLM provided by host (Claude Code, Gemini, etc.)
+
+## Tech Stack
+- Database: SurrealDB (native vectors, graph, timeline in one DB)
+- Embeddings: Multi-provider (Gemini, OpenAI, Ollama, LM Studio)
+- Research: Multi-provider (Tavily, Brave)
+- Scripts: Python 3.10+
+- Shell: Bash
+- Container: Docker/Docker Compose
+
+## Feature Breakdown
+- Infrastructure: 20 tasks (config, schema, Docker, scripts)
+- Commands: 11 tasks (/bookstrap:* commands)
+- Agents: 6 tasks (brd-creator, corpus-analyst, researcher, outline-planner, writer, editor)
+- Skills: 45+ tasks (brd, corpus-analysis, research, outlining, writing, editing, surrealdb, genres)
+- Scripts: 30+ tasks (Python utilities, search providers, exports)
+- Documentation: 5 tasks (README, CLAUDE.md, etc.)
+- Tests: 5 tasks (integration and unit tests)
+
+## Session Log
+- [2026-01-31] Project initialized with 140 tasks
