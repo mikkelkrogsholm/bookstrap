@@ -97,3 +97,77 @@ DEFINE FIELD created_at ON TABLE brd TYPE datetime
 DEFINE FIELD updated_at ON TABLE brd TYPE datetime
     VALUE time::now()
     COMMENT "Timestamp when BRD was last modified";
+
+
+-- ----------------------------------------------------------------------------
+-- TABLE: source
+-- ----------------------------------------------------------------------------
+-- Stores research sources with content, embeddings, and metadata for tracking
+-- information sources during the book writing process
+DEFINE TABLE source SCHEMAFULL;
+
+-- Title of the source
+DEFINE FIELD title ON TABLE source TYPE string
+    COMMENT "Title or name of the source document";
+
+-- Primary content field
+DEFINE FIELD content ON TABLE source TYPE string
+    COMMENT "The source's full content (text, markdown, or extracted content)";
+
+-- Vector embedding for semantic search
+DEFINE FIELD embedding ON TABLE source TYPE array<float>
+    COMMENT "Vector embedding for semantic search (dimensions must match config)";
+
+-- Optional URL for web sources
+DEFINE FIELD url ON TABLE source TYPE option<string>
+    COMMENT "Optional URL if source is from the web";
+
+-- Source type classification
+DEFINE FIELD source_type ON TABLE source TYPE string
+    ASSERT $value IN ["primary", "secondary", "web"]
+    COMMENT "Type of source: primary (original research), secondary (books/articles), or web";
+
+-- Source reliability assessment
+DEFINE FIELD reliability ON TABLE source TYPE string
+    ASSERT $value IN ["high", "medium", "low"]
+    COMMENT "Reliability rating of the source";
+
+-- Ingestion timestamp
+DEFINE FIELD ingested_at ON TABLE source TYPE datetime
+    DEFAULT time::now()
+    COMMENT "Timestamp when source was ingested into the system";
+
+-- Ingestion phase tracking
+DEFINE FIELD ingested_during ON TABLE source TYPE string
+    ASSERT $value IN ["bootstrap", "research", "writing"]
+    COMMENT "Phase during which the source was ingested";
+
+
+-- ----------------------------------------------------------------------------
+-- TABLE: knowledge_gap
+-- ----------------------------------------------------------------------------
+-- Tracks identified knowledge gaps during research and writing, enabling
+-- autonomous gap resolution
+DEFINE TABLE knowledge_gap SCHEMAFULL;
+
+-- The question or gap identified
+DEFINE FIELD question ON TABLE knowledge_gap TYPE string
+    COMMENT "The knowledge gap expressed as a question or topic";
+
+-- Context around the gap
+DEFINE FIELD context ON TABLE knowledge_gap TYPE string
+    COMMENT "Context or reasoning for why this gap was identified";
+
+-- Resolution status
+DEFINE FIELD resolved ON TABLE knowledge_gap TYPE bool
+    DEFAULT false
+    COMMENT "Whether the knowledge gap has been resolved";
+
+-- Reference to resolving source
+DEFINE FIELD resolved_by ON TABLE knowledge_gap TYPE option<record<source>>
+    COMMENT "Optional reference to the source that resolved this gap";
+
+-- Creation timestamp
+DEFINE FIELD created_at ON TABLE knowledge_gap TYPE datetime
+    DEFAULT time::now()
+    COMMENT "Timestamp when knowledge gap was identified";
