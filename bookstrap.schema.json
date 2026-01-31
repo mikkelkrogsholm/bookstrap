@@ -1,0 +1,465 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/mikkelkrogsholm/bookstrap/bookstrap.schema.json",
+  "title": "Bookstrap Configuration",
+  "description": "Configuration schema for Bookstrap autonomous book writing framework",
+  "type": "object",
+  "required": ["version", "embeddings", "extraction", "surrealdb", "git", "research", "output", "logging"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "JSON Schema reference"
+    },
+    "version": {
+      "type": "string",
+      "description": "Configuration version",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "embeddings": {
+      "type": "object",
+      "description": "Configure the embedding provider for semantic search",
+      "required": ["provider", "model", "dimensions"],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "description": "Embedding provider name",
+          "enum": ["gemini", "openai", "ollama", "lmstudio"]
+        },
+        "model": {
+          "type": "string",
+          "description": "Model name (provider-specific)",
+          "minLength": 1
+        },
+        "dimensions": {
+          "type": "integer",
+          "description": "Vector dimensions (must match model output)",
+          "minimum": 1
+        },
+        "api_key_env": {
+          "type": "string",
+          "description": "Environment variable containing API key",
+          "minLength": 1
+        },
+        "base_url": {
+          "type": "string",
+          "description": "Custom endpoint for local models",
+          "format": "uri"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "provider": {
+                "enum": ["gemini", "openai"]
+              }
+            }
+          },
+          "then": {
+            "required": ["api_key_env"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "provider": {
+                "enum": ["ollama", "lmstudio"]
+              }
+            }
+          },
+          "then": {
+            "required": ["base_url"]
+          }
+        }
+      ]
+    },
+    "extraction": {
+      "type": "object",
+      "description": "Configure entity extraction and document chunking",
+      "required": ["provider", "chunking"],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "description": "Extraction provider (uses host framework's LLM)",
+          "enum": ["llm"]
+        },
+        "chunking": {
+          "type": "object",
+          "description": "Document chunking configuration",
+          "required": ["strategy", "max_tokens", "overlap"],
+          "properties": {
+            "strategy": {
+              "type": "string",
+              "description": "Chunking strategy",
+              "enum": ["semantic"]
+            },
+            "max_tokens": {
+              "type": "integer",
+              "description": "Maximum tokens per chunk",
+              "minimum": 1
+            },
+            "overlap": {
+              "type": "integer",
+              "description": "Token overlap between chunks",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "surrealdb": {
+      "type": "object",
+      "description": "Configure the SurrealDB connection",
+      "required": ["host", "port", "namespace", "database", "username", "password_env"],
+      "properties": {
+        "host": {
+          "type": "string",
+          "description": "Database host",
+          "minLength": 1
+        },
+        "port": {
+          "type": "integer",
+          "description": "Database port",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "namespace": {
+          "type": "string",
+          "description": "SurrealDB namespace",
+          "minLength": 1
+        },
+        "database": {
+          "type": "string",
+          "description": "Database name (one per book)",
+          "minLength": 1
+        },
+        "username": {
+          "type": "string",
+          "description": "Auth username",
+          "minLength": 1
+        },
+        "password_env": {
+          "type": "string",
+          "description": "Environment variable for password",
+          "minLength": 1
+        }
+      }
+    },
+    "git": {
+      "type": "object",
+      "description": "Configure automatic git commits",
+      "required": ["auto_commit", "commit_after", "message_format", "author"],
+      "properties": {
+        "auto_commit": {
+          "type": "boolean",
+          "description": "Enable/disable auto-commits"
+        },
+        "commit_after": {
+          "type": "string",
+          "description": "When to commit",
+          "enum": ["task", "chapter"]
+        },
+        "message_format": {
+          "type": "string",
+          "description": "Commit message template (supports {{task_type}}, {{task_subject}}, {{chapter}}, {{section}})",
+          "minLength": 1
+        },
+        "author": {
+          "type": "object",
+          "description": "Git author configuration",
+          "required": ["name", "email"],
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Git author name",
+              "minLength": 1
+            },
+            "email": {
+              "type": "string",
+              "description": "Git author email",
+              "format": "email"
+            }
+          }
+        }
+      }
+    },
+    "research": {
+      "type": "object",
+      "description": "Configure web research capabilities",
+      "required": ["provider", "rate_limit", "max_sources_per_task"],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "description": "Research provider",
+          "enum": ["tavily", "brave", "serper", "google"]
+        },
+        "api_key_env": {
+          "type": "string",
+          "description": "Environment variable for API key",
+          "minLength": 1
+        },
+        "rate_limit": {
+          "type": "object",
+          "description": "Rate limiting configuration",
+          "required": ["requests_per_minute"],
+          "properties": {
+            "requests_per_minute": {
+              "type": "integer",
+              "description": "Maximum requests per minute",
+              "minimum": 1
+            }
+          }
+        },
+        "blocked_domains": {
+          "type": "array",
+          "description": "Domains to never fetch",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "default": []
+        },
+        "allowed_domains": {
+          "type": "array",
+          "description": "If set, only fetch from these domains",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "default": []
+        },
+        "max_sources_per_task": {
+          "type": "integer",
+          "description": "Limit sources per research task",
+          "minimum": 1
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "description": "Configure manuscript file output",
+      "required": ["manuscript_dir", "file_format", "naming", "export_formats"],
+      "properties": {
+        "manuscript_dir": {
+          "type": "string",
+          "description": "Output directory path",
+          "minLength": 1
+        },
+        "file_format": {
+          "type": "string",
+          "description": "File format for manuscript",
+          "enum": ["markdown"]
+        },
+        "naming": {
+          "type": "object",
+          "description": "Filename templates (supports {{sequence}}, {{slug}}, {{chapter}})",
+          "required": ["chapter", "section"],
+          "properties": {
+            "chapter": {
+              "type": "string",
+              "description": "Chapter filename template",
+              "minLength": 1
+            },
+            "section": {
+              "type": "string",
+              "description": "Section filename template",
+              "minLength": 1
+            }
+          }
+        },
+        "export_formats": {
+          "type": "array",
+          "description": "Final export formats",
+          "items": {
+            "type": "string",
+            "enum": ["markdown", "epub", "pdf"]
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "logging": {
+      "type": "object",
+      "description": "Configure logging output",
+      "required": ["level", "output", "console", "include_timestamps"],
+      "properties": {
+        "level": {
+          "type": "string",
+          "description": "Logging level",
+          "enum": ["debug", "info", "warn", "error"]
+        },
+        "output": {
+          "type": "string",
+          "description": "Log file path",
+          "minLength": 1
+        },
+        "console": {
+          "type": "boolean",
+          "description": "Also log to console"
+        },
+        "include_timestamps": {
+          "type": "boolean",
+          "description": "Add timestamps to log entries"
+        }
+      }
+    },
+    "hooks": {
+      "type": "object",
+      "description": "Configure custom automation scripts",
+      "properties": {
+        "pre_task": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "description": "Hook that runs before each task starts",
+              "required": ["command"],
+              "properties": {
+                "command": {
+                  "type": "string",
+                  "description": "Command to execute",
+                  "minLength": 1
+                },
+                "args": {
+                  "type": "array",
+                  "description": "Command arguments (supports template variables)",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "timeout": {
+                  "type": "integer",
+                  "description": "Timeout in seconds",
+                  "minimum": 1
+                }
+              }
+            }
+          ]
+        },
+        "post_task": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "description": "Hook that runs after each task completes",
+              "required": ["command"],
+              "properties": {
+                "command": {
+                  "type": "string",
+                  "description": "Command to execute",
+                  "minLength": 1
+                },
+                "args": {
+                  "type": "array",
+                  "description": "Command arguments (supports template variables)",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "timeout": {
+                  "type": "integer",
+                  "description": "Timeout in seconds",
+                  "minimum": 1
+                }
+              }
+            }
+          ]
+        },
+        "on_chapter_complete": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "description": "Hook that runs when a chapter finishes",
+              "required": ["command"],
+              "properties": {
+                "command": {
+                  "type": "string",
+                  "description": "Command to execute",
+                  "minLength": 1
+                },
+                "args": {
+                  "type": "array",
+                  "description": "Command arguments (supports template variables)",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "timeout": {
+                  "type": "integer",
+                  "description": "Timeout in seconds",
+                  "minimum": 1
+                }
+              }
+            }
+          ]
+        },
+        "on_gap_found": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "description": "Hook that runs when writing discovers a knowledge gap",
+              "required": ["command"],
+              "properties": {
+                "command": {
+                  "type": "string",
+                  "description": "Command to execute",
+                  "minLength": 1
+                },
+                "args": {
+                  "type": "array",
+                  "description": "Command arguments (supports template variables)",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "timeout": {
+                  "type": "integer",
+                  "description": "Timeout in seconds",
+                  "minimum": 1
+                }
+              }
+            }
+          ]
+        },
+        "on_error": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "description": "Hook that runs when a task fails",
+              "required": ["command"],
+              "properties": {
+                "command": {
+                  "type": "string",
+                  "description": "Command to execute",
+                  "minLength": 1
+                },
+                "args": {
+                  "type": "array",
+                  "description": "Command arguments (supports template variables)",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "timeout": {
+                  "type": "integer",
+                  "description": "Timeout in seconds",
+                  "minimum": 1
+                }
+              }
+            }
+          ]
+        }
+      },
+      "default": {
+        "pre_task": null,
+        "post_task": null,
+        "on_chapter_complete": null,
+        "on_gap_found": null,
+        "on_error": null
+      }
+    }
+  }
+}
