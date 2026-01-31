@@ -171,3 +171,137 @@ DEFINE FIELD resolved_by ON TABLE knowledge_gap TYPE option<record<source>>
 DEFINE FIELD created_at ON TABLE knowledge_gap TYPE datetime
     DEFAULT time::now()
     COMMENT "Timestamp when knowledge gap was identified";
+
+
+-- ----------------------------------------------------------------------------
+-- TABLE: character
+-- ----------------------------------------------------------------------------
+-- Stores character entities with descriptions, embeddings, and tracking
+DEFINE TABLE character SCHEMAFULL;
+
+-- Character name
+DEFINE FIELD name ON TABLE character TYPE string
+    COMMENT "The character's name";
+
+-- Character description
+DEFINE FIELD description ON TABLE character TYPE string
+    COMMENT "Description of the character";
+
+-- Vector embedding for semantic search
+DEFINE FIELD embedding ON TABLE character TYPE array<float>
+    COMMENT "Vector embedding for semantic search (dimensions must match config)";
+
+-- Reference to section where character was introduced
+DEFINE FIELD introduced_in ON TABLE character TYPE option<record<section>>
+    COMMENT "Reference to the section where this character was first introduced";
+
+-- Character status
+DEFINE FIELD status ON TABLE character TYPE string
+    DEFAULT "alive"
+    COMMENT "Current status of the character (e.g., alive, deceased, unknown)";
+
+-- Timestamp fields
+DEFINE FIELD created_at ON TABLE character TYPE datetime
+    DEFAULT time::now()
+    COMMENT "Timestamp when character was created";
+
+DEFINE FIELD updated_at ON TABLE character TYPE datetime
+    VALUE time::now()
+    COMMENT "Timestamp when character was last modified";
+
+
+-- ----------------------------------------------------------------------------
+-- TABLE: location
+-- ----------------------------------------------------------------------------
+-- Stores location entities with descriptions, embeddings, and introduction tracking
+DEFINE TABLE location SCHEMAFULL;
+
+-- Location name
+DEFINE FIELD name ON TABLE location TYPE string
+    COMMENT "The location's name";
+
+-- Location description
+DEFINE FIELD description ON TABLE location TYPE string
+    COMMENT "Description of the location";
+
+-- Vector embedding for semantic search
+DEFINE FIELD embedding ON TABLE location TYPE array<float>
+    COMMENT "Vector embedding for semantic search (dimensions must match config)";
+
+-- Whether location has been introduced in the narrative
+DEFINE FIELD introduced ON TABLE location TYPE bool
+    DEFAULT false
+    COMMENT "Whether this location has been introduced in the narrative";
+
+-- Timestamp fields
+DEFINE FIELD created_at ON TABLE location TYPE datetime
+    DEFAULT time::now()
+    COMMENT "Timestamp when location was created";
+
+DEFINE FIELD updated_at ON TABLE location TYPE datetime
+    VALUE time::now()
+    COMMENT "Timestamp when location was last modified";
+
+
+-- ----------------------------------------------------------------------------
+-- TABLE: event
+-- ----------------------------------------------------------------------------
+-- Stores event entities with descriptions, embeddings, and temporal sequencing
+DEFINE TABLE event SCHEMAFULL;
+
+-- Event name
+DEFINE FIELD name ON TABLE event TYPE string
+    COMMENT "The event's name or title";
+
+-- Event description
+DEFINE FIELD description ON TABLE event TYPE string
+    COMMENT "Description of the event";
+
+-- Vector embedding for semantic search
+DEFINE FIELD embedding ON TABLE event TYPE array<float>
+    COMMENT "Vector embedding for semantic search (dimensions must match config)";
+
+-- Event sequence in the narrative
+DEFINE FIELD sequence ON TABLE event TYPE int
+    COMMENT "Sequential order of the event in the narrative timeline";
+
+-- Optional date/time for the event
+DEFINE FIELD date ON TABLE event TYPE option<datetime>
+    COMMENT "Optional date/time when the event occurs in the narrative";
+
+-- Timestamp fields
+DEFINE FIELD created_at ON TABLE event TYPE datetime
+    DEFAULT time::now()
+    COMMENT "Timestamp when event was created";
+
+DEFINE FIELD updated_at ON TABLE event TYPE datetime
+    VALUE time::now()
+    COMMENT "Timestamp when event was last modified";
+
+
+-- ----------------------------------------------------------------------------
+-- TABLE: concept
+-- ----------------------------------------------------------------------------
+-- Stores concept entities with descriptions and embeddings for thematic tracking
+DEFINE TABLE concept SCHEMAFULL;
+
+-- Concept name
+DEFINE FIELD name ON TABLE concept TYPE string
+    COMMENT "The concept's name or title";
+
+-- Concept description
+DEFINE FIELD description ON TABLE concept TYPE string
+    COMMENT "Description of the concept";
+
+-- Vector embedding for semantic search
+DEFINE FIELD embedding ON TABLE concept TYPE array<float>
+    COMMENT "Vector embedding for semantic search (dimensions must match config)";
+
+-- Timestamp fields
+DEFINE FIELD created_at ON TABLE concept TYPE datetime
+    DEFAULT time::now()
+    COMMENT "Timestamp when concept was created";
+
+DEFINE FIELD updated_at ON TABLE concept TYPE datetime
+    VALUE time::now()
+    COMMENT "Timestamp when concept was last modified";
