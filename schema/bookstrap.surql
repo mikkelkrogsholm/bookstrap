@@ -308,6 +308,64 @@ DEFINE FIELD updated_at ON TABLE concept TYPE datetime
 
 
 -- ============================================================================
+-- Vector Search Indexes
+-- ============================================================================
+-- These indexes enable semantic search using cosine similarity on embedding
+-- fields. MTREE algorithm provides efficient k-nearest neighbors (kNN) and
+-- Approximate Nearest Neighbor (ANN) operations for high-dimensional vectors.
+-- ============================================================================
+
+-- Vector index for chapter embeddings
+DEFINE INDEX idx_chapter_embedding
+    ON chapter
+    FIELDS embedding
+    MTREE DIMENSION 1536 DIST COSINE TYPE F32
+    COMMENT "Vector index for semantic search on chapter embeddings";
+
+-- Vector index for section embeddings
+DEFINE INDEX idx_section_embedding
+    ON section
+    FIELDS embedding
+    MTREE DIMENSION 1536 DIST COSINE TYPE F32
+    COMMENT "Vector index for semantic search on section embeddings";
+
+-- Vector index for source embeddings
+DEFINE INDEX idx_source_embedding
+    ON source
+    FIELDS embedding
+    MTREE DIMENSION 1536 DIST COSINE TYPE F32
+    COMMENT "Vector index for semantic search on source embeddings";
+
+-- Vector index for character embeddings
+DEFINE INDEX idx_character_embedding
+    ON character
+    FIELDS embedding
+    MTREE DIMENSION 1536 DIST COSINE TYPE F32
+    COMMENT "Vector index for semantic search on character embeddings";
+
+-- Vector index for location embeddings
+DEFINE INDEX idx_location_embedding
+    ON location
+    FIELDS embedding
+    MTREE DIMENSION 1536 DIST COSINE TYPE F32
+    COMMENT "Vector index for semantic search on location embeddings";
+
+-- Vector index for event embeddings
+DEFINE INDEX idx_event_embedding
+    ON event
+    FIELDS embedding
+    MTREE DIMENSION 1536 DIST COSINE TYPE F32
+    COMMENT "Vector index for semantic search on event embeddings";
+
+-- Vector index for concept embeddings
+DEFINE INDEX idx_concept_embedding
+    ON concept
+    FIELDS embedding
+    MTREE DIMENSION 1536 DIST COSINE TYPE F32
+    COMMENT "Vector index for semantic search on concept embeddings";
+
+
+-- ============================================================================
 -- Edge Tables (Graph Relationships)
 -- ============================================================================
 -- These edge tables define relationships between entities in the graph database.
