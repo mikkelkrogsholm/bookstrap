@@ -31,3 +31,5 @@
 
 ## Session Log
 - [2026-01-31] Project initialized with 140 tasks
+- 2026-01-31 23:07:13 UTC Completed F001: Create bookstrap.schema.json for configuration validation (4783a17)
+- 2026-01-31 23:08:31 UTC Completed F002: Create bookstrap.config.json template with defaults (67b0678)

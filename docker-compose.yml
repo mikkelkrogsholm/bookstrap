@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  # SurrealDB database service
+  # SurrealDB is a multi-model database that supports SQL-like queries
+  surrealdb:
+    # Use the latest official SurrealDB image
+    image: surrealdb/surrealdb:latest
+
+    # Container name for easy reference
+    container_name: bookstrap-db
+
+    # Expose port 8000 for HTTP connections
+    # Format: host_port:container_port
+    ports:
+      - "8000:8000"
+
+    # Mount local data directory for persistence
+    # This ensures data survives container restarts
+    volumes:
+      - ./data:/data
+
+    # Start SurrealDB with file-based storage
+    # - start: Starts the database server
+    # - --log: Sets log level to info for debugging
+    # - --user: Default root username
+    # - --pass: Default root password
+    # - file:/data/bookstrap.db: Store data in mounted volume
+    command:
+      - start
+      - --log
+      - info
+      - --user
+      - root
+      - --pass
+      - root
+      - file:/data/bookstrap.db
+
+    # Restart policy: always restart unless explicitly stopped
+    # This ensures the database comes back up after system reboots
+    restart: unless-stopped
+
+    # Health check to monitor database availability
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
