@@ -44,3 +44,5 @@
 - 2026-02-01 00:22:05 Completed Task #12: Create BRD.md template file (3109999)
 - [2026-01-31T23:26:49Z] Completed F014: Create generate-embedding.py for multi-provider embeddings (d5ef36f)
 - 2026-01-31 23:28:58 UTC Completed F015: Create extract-entities.py for LLM-based entity extraction (483300b)
+- [2026-02-01 00:30:38] Completed #16: Create /bookstrap:init command SKILL.md (f395557)
+- [2026-02-01 00:34:20] Completed task #18: Create /bookstrap:plan-research command SKILL.md (b98a5f6)
