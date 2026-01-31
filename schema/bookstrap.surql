@@ -305,3 +305,146 @@ DEFINE FIELD created_at ON TABLE concept TYPE datetime
 DEFINE FIELD updated_at ON TABLE concept TYPE datetime
     VALUE time::now()
     COMMENT "Timestamp when concept was last modified";
+
+
+-- ============================================================================
+-- Edge Tables (Graph Relationships)
+-- ============================================================================
+-- These edge tables define relationships between entities in the graph database.
+-- All edge tables are SCHEMAFULL to enforce strict schema validation.
+-- ============================================================================
+
+-- ----------------------------------------------------------------------------
+-- EDGE TABLE: appears_in
+-- ----------------------------------------------------------------------------
+-- Links characters to the sections where they appear
+DEFINE TABLE appears_in SCHEMAFULL;
+
+DEFINE FIELD in ON TABLE appears_in TYPE record<character>
+    COMMENT "The character that appears";
+
+DEFINE FIELD out ON TABLE appears_in TYPE record<section>
+    COMMENT "The section where the character appears";
+
+DEFINE FIELD created_at ON TABLE appears_in TYPE datetime
+    DEFAULT time::now()
+    COMMENT "Timestamp when relationship was created";
+
+
+-- ----------------------------------------------------------------------------
+-- EDGE TABLE: located_in
+-- ----------------------------------------------------------------------------
+-- Links sections to the locations where they take place
+DEFINE TABLE located_in SCHEMAFULL;
+
+DEFINE FIELD in ON TABLE located_in TYPE record<section>
+    COMMENT "The section";
+
+DEFINE FIELD out ON TABLE located_in TYPE record<location>
+    COMMENT "The location where the section takes place";
+
+DEFINE FIELD created_at ON TABLE located_in TYPE datetime
+    DEFAULT time::now()
+    COMMENT "Timestamp when relationship was created";
+
+
+-- ----------------------------------------------------------------------------
+-- EDGE TABLE: cites
+-- ----------------------------------------------------------------------------
+-- Links sections to the sources they cite
+DEFINE TABLE cites SCHEMAFULL;
+
+DEFINE FIELD in ON TABLE cites TYPE record<section>
+    COMMENT "The section that cites";
+
+DEFINE FIELD out ON TABLE cites TYPE record<source>
+    COMMENT "The source being cited";
+
+DEFINE FIELD created_at ON TABLE cites TYPE datetime
+    DEFAULT time::now()
+    COMMENT "Timestamp when relationship was created";
+
+
+-- ----------------------------------------------------------------------------
+-- EDGE TABLE: supports
+-- ----------------------------------------------------------------------------
+-- Links sources to the concepts they support
+DEFINE TABLE supports SCHEMAFULL;
+
+DEFINE FIELD in ON TABLE supports TYPE record<source>
+    COMMENT "The source that supports";
+
+DEFINE FIELD out ON TABLE supports TYPE record<concept>
+    COMMENT "The concept being supported";
+
+DEFINE FIELD created_at ON TABLE supports TYPE datetime
+    DEFAULT time::now()
+    COMMENT "Timestamp when relationship was created";
+
+
+-- ----------------------------------------------------------------------------
+-- EDGE TABLE: precedes
+-- ----------------------------------------------------------------------------
+-- Links events in temporal sequence (event comes before another event)
+DEFINE TABLE precedes SCHEMAFULL;
+
+DEFINE FIELD in ON TABLE precedes TYPE record<event>
+    COMMENT "The earlier event";
+
+DEFINE FIELD out ON TABLE precedes TYPE record<event>
+    COMMENT "The later event";
+
+DEFINE FIELD created_at ON TABLE precedes TYPE datetime
+    DEFAULT time::now()
+    COMMENT "Timestamp when relationship was created";
+
+
+-- ----------------------------------------------------------------------------
+-- EDGE TABLE: follows
+-- ----------------------------------------------------------------------------
+-- Links events in temporal sequence (event comes after another event)
+DEFINE TABLE follows SCHEMAFULL;
+
+DEFINE FIELD in ON TABLE follows TYPE record<event>
+    COMMENT "The later event";
+
+DEFINE FIELD out ON TABLE follows TYPE record<event>
+    COMMENT "The earlier event";
+
+DEFINE FIELD created_at ON TABLE follows TYPE datetime
+    DEFAULT time::now()
+    COMMENT "Timestamp when relationship was created";
+
+
+-- ----------------------------------------------------------------------------
+-- EDGE TABLE: knows
+-- ----------------------------------------------------------------------------
+-- Links characters who know each other
+DEFINE TABLE knows SCHEMAFULL;
+
+DEFINE FIELD in ON TABLE knows TYPE record<character>
+    COMMENT "The character who knows";
+
+DEFINE FIELD out ON TABLE knows TYPE record<character>
+    COMMENT "The character being known";
+
+DEFINE FIELD created_at ON TABLE knows TYPE datetime
+    DEFAULT time::now()
+    COMMENT "Timestamp when relationship was created";
+
+
+-- ----------------------------------------------------------------------------
+-- EDGE TABLE: related_to
+-- ----------------------------------------------------------------------------
+-- Links concepts that are related to each other
+DEFINE TABLE related_to SCHEMAFULL;
+
+DEFINE FIELD in ON TABLE related_to TYPE record<concept>
+    COMMENT "The source concept";
+
+DEFINE FIELD out ON TABLE related_to TYPE record<concept>
+    COMMENT "The related concept";
+
+DEFINE FIELD created_at ON TABLE related_to TYPE datetime
+    DEFAULT time::now()
+    COMMENT "Timestamp when relationship was created";
