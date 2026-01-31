@@ -1,0 +1,67 @@
+{
+  "$schema": "../bookstrap.schema.json",
+  "version": "1.0.0",
+  "embeddings": {
+    "provider": "gemini",
+    "model": "text-embedding-004",
+    "dimensions": 768,
+    "api_key_env": "GEMINI_API_KEY"
+  },
+  "extraction": {
+    "provider": "llm",
+    "chunking": {
+      "strategy": "semantic",
+      "max_tokens": 1024,
+      "overlap": 128
+    }
+  },
+  "surrealdb": {
+    "host": "localhost",
+    "port": 8000,
+    "namespace": "bookstrap",
+    "database": "my_book",
+    "username": "root",
+    "password_env": "SURREALDB_PASSWORD"
+  },
+  "git": {
+    "auto_commit": true,
+    "commit_after": "task",
+    "message_format": "[bookstrap] {{task_type}}: {{task_subject}}",
+    "author": {
+      "name": "Bookstrap",
+      "email": "bookstrap@localhost"
+    }
+  },
+  "research": {
+    "provider": "tavily",
+    "api_key_env": "TAVILY_API_KEY",
+    "rate_limit": {
+      "requests_per_minute": 10
+    },
+    "blocked_domains": [],
+    "allowed_domains": [],
+    "max_sources_per_task": 5
+  },
+  "output": {
+    "manuscript_dir": "./manuscript",
+    "file_format": "markdown",
+    "naming": {
+      "chapter": "{{sequence}}_{{slug}}.md",
+      "section": "{{chapter}}_{{sequence}}_{{slug}}.md"
+    },
+    "export_formats": ["markdown"]
+  },
+  "logging": {
+    "level": "info",
+    "output": "./bookstrap.log",
+    "console": true,
+    "include_timestamps": true
+  },
+  "hooks": {
+    "pre_task": null,
+    "post_task": null,
+    "on_chapter_complete": null,
+    "on_gap_found": null,
+    "on_error": null
+  }
+}
