@@ -34,3 +34,7 @@
 - 2026-01-31 23:07:13 UTC Completed F001: Create bookstrap.schema.json for configuration validation (4783a17)
 - 2026-01-31 23:08:31 UTC Completed F002: Create bookstrap.config.json template with defaults (67b0678)
 - 2026-01-31 23:11:25 UTC Completed F004: Create SurrealDB schema for core content tables (bf7d42f)
+- [2026-02-01 00:12:44] Completed F005: Create SurrealDB schema for research and source tables (d49660e)
+- 2026-02-01 00:13:36 Completed F001: Create SurrealDB schema for entity tables (ecc1a85)
+- 2026-01-31 23:14:40 UTC Completed Task #7: Create SurrealDB schema for edge tables (relationships) (960a2c5)
+- 2026-01-31 23:16:32 UTC Completed F008: Create SurrealDB vector indexes for semantic search (e05c39c)
