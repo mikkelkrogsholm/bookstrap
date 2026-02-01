@@ -3,7 +3,7 @@
 Natural Language Query Parser
 
 Converts natural language questions into SurrealDB queries.
-Enhanced version for /bookstrap:query command.
+Enhanced version for /bookstrap-query command.
 """
 
 import re

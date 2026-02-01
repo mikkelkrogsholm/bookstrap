@@ -191,7 +191,7 @@ DEFINE TABLE related_to SCHEMAFULL; -- concept -> concept
 
 ## Configuration
 
-Bookstrap uses a `bookstrap.config.json` file for all settings. This file is created during `/bookstrap:init` with sensible defaults.
+Bookstrap uses a `bookstrap.config.json` file for all settings. This file is created during `/bookstrap-init` with sensible defaults.
 
 ### Design Principles
 
@@ -481,7 +481,7 @@ Bookstrap looks for configuration in this order:
 
 ## Commands
 
-### `/bookstrap:init`
+### `/bookstrap-init`
 
 **Purpose**: Create the Book Requirements Document (BRD) through guided questions.
 
@@ -496,12 +496,12 @@ Bookstrap looks for configuration in this order:
 
 **Example**:
 ```
-/bookstrap:init Write a historical thriller about a female SOE agent in occupied France during WWII
+/bookstrap-init Write a historical thriller about a female SOE agent in occupied France during WWII
 ```
 
 ---
 
-### `/bookstrap:ingest`
+### `/bookstrap-ingest`
 
 **Purpose**: Load initial research corpus into the database.
 
@@ -520,12 +520,12 @@ Bookstrap looks for configuration in this order:
 
 **Example**:
 ```
-/bookstrap:ingest ./research/ https://example.com/article.html
+/bookstrap-ingest ./research/ https://example.com/article.html
 ```
 
 ---
 
-### `/bookstrap:plan-research`
+### `/bookstrap-plan-research`
 
 **Purpose**: Analyze BRD and corpus to identify knowledge gaps.
 
@@ -556,7 +556,7 @@ Medium Priority:
 
 ---
 
-### `/bookstrap:research`
+### `/bookstrap-research`
 
 **Purpose**: Execute research tasks autonomously.
 
@@ -582,7 +582,7 @@ Medium Priority:
 
 ---
 
-### `/bookstrap:plan-write`
+### `/bookstrap-plan-write`
 
 **Purpose**: Generate writing tasks from BRD and corpus.
 
@@ -632,7 +632,7 @@ Medium Priority:
 
 ---
 
-### `/bookstrap:write`
+### `/bookstrap-write`
 
 **Purpose**: Execute writing tasks autonomously.
 
@@ -658,7 +658,7 @@ Medium Priority:
 
 ---
 
-### `/bookstrap:edit`
+### `/bookstrap-edit`
 
 **Purpose**: Run editing passes over completed sections.
 
@@ -677,7 +677,7 @@ Medium Priority:
 
 ---
 
-### `/bookstrap:status`
+### `/bookstrap-status`
 
 **Purpose**: Show progress without making changes.
 
@@ -713,21 +713,21 @@ Word count: 12,450 / 80,000 target
 
 NEXT ACTION
 -----------
-Recommended: /bookstrap:research (12 gaps blocking writing)
+Recommended: /bookstrap-research (12 gaps blocking writing)
 ```
 
 ---
 
-### `/bookstrap:query`
+### `/bookstrap-query`
 
 **Purpose**: Ad-hoc database queries for exploration.
 
 **Examples**:
 ```
-/bookstrap:query What do we know about Anna's time in Lyon?
-/bookstrap:query Show me all scenes with character:erik
-/bookstrap:query What sources support the claim about wireless protocols?
-/bookstrap:query Timeline of events in chapter 3
+/bookstrap-query What do we know about Anna's time in Lyon?
+/bookstrap-query Show me all scenes with character:erik
+/bookstrap-query What sources support the claim about wireless protocols?
+/bookstrap-query Timeline of events in chapter 3
 ```
 
 ---
@@ -1078,9 +1078,9 @@ init → ingest → plan-research → research
 When writing discovers a gap:
 1. Gap is flagged in database
 2. Writing task is marked blocked
-3. Next `/bookstrap:status` shows gap
-4. User runs `/bookstrap:plan-research` to generate research task
-5. User runs `/bookstrap:research` to fill gap
+3. Next `/bookstrap-status` shows gap
+4. User runs `/bookstrap-plan-research` to generate research task
+5. User runs `/bookstrap-research` to fill gap
 6. Writing task unblocks
 
 ---
@@ -1139,7 +1139,7 @@ bookstrap/
 ├── PRD.md
 └── README.md
 
-# Per-book project structure (created by /bookstrap:init)
+# Per-book project structure (created by /bookstrap-init)
 my-book/
 ├── bookstrap.config.json          # Book-specific configuration
 ├── BRD.md                         # Book Requirements Document
@@ -1357,35 +1357,35 @@ Bookstrap works with any LLM agent framework:
 
 ```bash
 # 1. Initialize with book concept
-/bookstrap:init Write a historical thriller about a female SOE agent
+/bookstrap-init Write a historical thriller about a female SOE agent
 in occupied France during WWII, targeting adult readers interested
 in WWII history, aiming for 80,000 words
 
 # 2. Answer BRD questions...
 
 # 3. Ingest existing research
-/bookstrap:ingest ./research/soe-documents/ ./research/lyon-archives/
+/bookstrap-ingest ./research/soe-documents/ ./research/lyon-archives/
 
 # 4. Identify research gaps
-/bookstrap:plan-research
+/bookstrap-plan-research
 
 # 5. Fill gaps autonomously
-/bookstrap:research
+/bookstrap-research
 
 # 6. Generate writing tasks
-/bookstrap:plan-write
+/bookstrap-plan-write
 
 # 7. Write autonomously
-/bookstrap:write
+/bookstrap-write
 
 # 8. Edit pass
-/bookstrap:edit
+/bookstrap-edit
 
 # 9. Check progress anytime
-/bookstrap:status
+/bookstrap-status
 
 # 10. Ask questions about the book
-/bookstrap:query "What sources do we have for the wireless training?"
+/bookstrap-query "What sources do we have for the wireless training?"
 ```
 
 ---

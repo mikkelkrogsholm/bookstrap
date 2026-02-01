@@ -22,7 +22,7 @@
 
 ## Feature Breakdown
 - Infrastructure: 20 tasks (config, schema, Docker, scripts)
-- Commands: 11 tasks (/bookstrap:* commands)
+- Commands: 11 tasks (/bookstrap-* commands)
 - Agents: 6 tasks (brd-creator, corpus-analyst, researcher, outline-planner, writer, editor)
 - Skills: 45+ tasks (brd, corpus-analysis, research, outlining, writing, editing, surrealdb, genres)
 - Scripts: 30+ tasks (Python utilities, search providers, exports)
@@ -44,9 +44,9 @@
 - 2026-02-01 00:22:05 Completed Task #12: Create BRD.md template file (3109999)
 - [2026-01-31T23:26:49Z] Completed F014: Create generate-embedding.py for multi-provider embeddings (d5ef36f)
 - 2026-01-31 23:28:58 UTC Completed F015: Create extract-entities.py for LLM-based entity extraction (483300b)
-- [2026-02-01 00:30:38] Completed #16: Create /bookstrap:init command SKILL.md (f395557)
-- [2026-02-01 00:34:20] Completed task #18: Create /bookstrap:plan-research command SKILL.md (b98a5f6)
-- [2026-02-01 00:50:44] Completed task #24: Create /bookstrap:query command SKILL.md (d89714d)
+- [2026-02-01 00:30:38] Completed #16: Create /bookstrap-init command SKILL.md (f395557)
+- [2026-02-01 00:34:20] Completed task #18: Create /bookstrap-plan-research command SKILL.md (b98a5f6)
+- [2026-02-01 00:50:44] Completed task #24: Create /bookstrap-query command SKILL.md (d89714d)
 - 2026-01-31 23:52:36 UTC Completed task #25: Create brd-creator agent markdown file (35c9103)
 - 2026-02-01T00:09:05Z Completed tasks #34, #35: Created research skill supporting files (web-search.md, extraction.md) (commit 464f68e)
 - [2026-02-01 00:52:26 UTC] Completed all 16 genre skill files (thriller, historical, memoir, technical, mystery, romance, fantasy, sci-fi, literary-fiction, self-help, business, childrens-book, ya, horror, biography, cookbook) (da30582)

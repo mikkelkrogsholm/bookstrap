@@ -3,7 +3,7 @@
 Recommendation Engine
 
 Provides intelligent recommendations for next steps in the workflow.
-Used by /bookstrap:status command.
+Used by /bookstrap-status command.
 """
 
 import json
@@ -136,7 +136,7 @@ class RecommendationEngine:
         if not state['has_brd']:
             recs.append({
                 'priority': 100,
-                'command': '/bookstrap:init',
+                'command': '/bookstrap-init',
                 'reason': 'No BRD found - initialize project first',
                 'category': 'setup',
                 'urgency': 'critical'
@@ -145,7 +145,7 @@ class RecommendationEngine:
         if state['has_brd'] and state['has_sources'] == 0:
             recs.append({
                 'priority': 90,
-                'command': '/bookstrap:ingest',
+                'command': '/bookstrap-ingest',
                 'reason': 'No sources ingested - add research material to build corpus',
                 'category': 'research',
                 'urgency': 'high'
@@ -154,7 +154,7 @@ class RecommendationEngine:
         if state['has_sources'] > 0 and not state['has_outline']:
             recs.append({
                 'priority': 85,
-                'command': '/bookstrap:outline',
+                'command': '/bookstrap-outline',
                 'reason': f'Sources available ({state["has_sources"]}) - create outline to structure content',
                 'category': 'planning',
                 'urgency': 'high'
@@ -171,7 +171,7 @@ class RecommendationEngine:
             if state['pending_research_tasks'] == 0:
                 recs.append({
                     'priority': 80,
-                    'command': '/bookstrap:plan-research',
+                    'command': '/bookstrap-plan-research',
                     'reason': f'{state["open_knowledge_gaps"]} knowledge gaps detected - generate research tasks',
                     'category': 'research',
                     'urgency': 'high'
@@ -179,7 +179,7 @@ class RecommendationEngine:
             else:
                 recs.append({
                     'priority': 75,
-                    'command': '/bookstrap:research-path',
+                    'command': '/bookstrap-research-path',
                     'reason': f'{state["pending_research_tasks"]} research tasks pending - resolve knowledge gaps',
                     'category': 'research',
                     'urgency': 'high'
@@ -188,7 +188,7 @@ class RecommendationEngine:
         elif state['pending_research_tasks'] > 0:
             recs.append({
                 'priority': 70,
-                'command': '/bookstrap:research-path',
+                'command': '/bookstrap-research-path',
                 'reason': f'{state["pending_research_tasks"]} research tasks ready to execute',
                 'category': 'research',
                 'urgency': 'medium'
@@ -204,7 +204,7 @@ class RecommendationEngine:
         if state['has_outline'] and state['pending_write_tasks'] == 0 and state['draft_sections'] == 0:
             recs.append({
                 'priority': 65,
-                'command': '/bookstrap:plan-write',
+                'command': '/bookstrap-plan-write',
                 'reason': 'Outline ready - generate writing tasks from sections',
                 'category': 'writing',
                 'urgency': 'medium'
@@ -213,7 +213,7 @@ class RecommendationEngine:
         elif state['pending_write_tasks'] > 0:
             recs.append({
                 'priority': 60,
-                'command': '/bookstrap:write-path',
+                'command': '/bookstrap-write-path',
                 'reason': f'{state["pending_write_tasks"]} sections ready to write',
                 'category': 'writing',
                 'urgency': 'medium'
@@ -229,7 +229,7 @@ class RecommendationEngine:
         if state['draft_sections'] >= 3:
             recs.append({
                 'priority': 55,
-                'command': '/bookstrap:edit-path',
+                'command': '/bookstrap-edit-path',
                 'reason': f'{state["draft_sections"]} draft sections ready for review',
                 'category': 'editing',
                 'urgency': 'medium'
@@ -238,7 +238,7 @@ class RecommendationEngine:
         elif state['draft_sections'] > 0 and state['pending_write_tasks'] == 0:
             recs.append({
                 'priority': 50,
-                'command': '/bookstrap:edit-path',
+                'command': '/bookstrap-edit-path',
                 'reason': f'All writing complete - review {state["draft_sections"]} draft sections',
                 'category': 'editing',
                 'urgency': 'medium'
@@ -254,7 +254,7 @@ class RecommendationEngine:
         if state['edited_sections'] >= 5:
             recs.append({
                 'priority': 40,
-                'command': '/bookstrap:export-chapter',
+                'command': '/bookstrap-export-chapter',
                 'reason': f'{state["edited_sections"]} edited sections ready for export',
                 'category': 'export',
                 'urgency': 'low'
@@ -263,7 +263,7 @@ class RecommendationEngine:
         if state['edited_sections'] > 0 and state['draft_sections'] == 0:
             recs.append({
                 'priority': 35,
-                'command': '/bookstrap:export-book',
+                'command': '/bookstrap-export-book',
                 'reason': 'All sections edited - ready for full book export',
                 'category': 'export',
                 'urgency': 'low'

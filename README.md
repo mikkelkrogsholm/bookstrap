@@ -2,7 +2,7 @@
 
 **Research-grounded autonomous book writing with Claude Code**
 
-Bookstrap is a Claude Code plugin that orchestrates long-form writing projects through discrete, database-backed tasks. Every claim is traceable to sources, every entity tracked, and every timeline verified.
+Bookstrap is a Claude Code project template that orchestrates long-form writing projects through discrete, database-backed tasks. Every claim is traceable to sources, every entity tracked, and every timeline verified.
 
 ## Core Principles
 
@@ -20,53 +20,32 @@ Bookstrap is a Claude Code plugin that orchestrates long-form writing projects t
 - Docker (for SurrealDB)
 - Python 3.8+ (for utility scripts)
 
-### Install Plugin
-
-#### From Claude Code Plugin Marketplace
+### Clone and Use
 
 ```bash
-# In Claude Code
-/plugin install bookstrap
-```
+# Clone repository as your book project
+git clone https://github.com/mikkelkrogsholm/bookstrap.git my-book-project
+cd my-book-project
 
-#### Manual Installation
+# Remove git history and start fresh
+rm -rf .git
+git init
 
-```bash
-# Clone repository
-git clone https://github.com/mikkelkrogsholm/bookstrap.git
-cd bookstrap
-
-# Link plugin to Claude Code
-ln -s $(pwd) ~/.claude-code/plugins/bookstrap
+# Configure environment
+cp .env.example .env
+# Edit .env with your API keys:
+# GEMINI_API_KEY=your-key-here
+# TAVILY_API_KEY=your-key-here (or BRAVE_API_KEY, SERPER_API_KEY)
+# SURREALDB_PASSWORD=root
 
 # Start SurrealDB
 docker-compose up -d
 
-# Initialize database schema
-./scripts/init-schema.sh
+# Open in Claude Code
+claude .
 ```
 
-### Configure Environment
-
-```bash
-# Copy environment template
-cp .env.example .env
-
-# Edit .env with your API keys
-# GEMINI_API_KEY=your-key-here
-# TAVILY_API_KEY=your-key-here
-# SURREALDB_PASSWORD=root
-```
-
-### Initialize Schema
-
-```bash
-# Start database
-./scripts/start-surreal.sh
-
-# Create tables and indexes
-./scripts/init-schema.sh
-```
+Claude Code will automatically discover the skills in `.claude/skills/` and agents in `.claude/agents/`.
 
 ## Quick Start
 
@@ -74,7 +53,7 @@ cp .env.example .env
 
 ```bash
 # In your book project directory
-/bookstrap:init
+/bookstrap-init
 
 # This creates:
 # - bookstrap.config.json (project configuration)
@@ -85,51 +64,51 @@ cp .env.example .env
 
 ```bash
 # Ingest research materials
-/bookstrap:ingest path/to/source.pdf
-/bookstrap:ingest https://example.com/article
-/bookstrap:ingest notes.md
+/bookstrap-ingest path/to/source.pdf
+/bookstrap-ingest https://example.com/article
+/bookstrap-ingest notes.md
 ```
 
 ### 3. Plan Research
 
 ```bash
 # Analyze BRD and generate research tasks
-/bookstrap:plan-research
+/bookstrap-plan-research
 ```
 
 ### 4. Execute Research
 
 ```bash
 # Research identified gaps
-/bookstrap:research
+/bookstrap-research
 ```
 
 ### 5. Plan Writing
 
 ```bash
 # Generate chapter outline from research
-/bookstrap:plan-write
+/bookstrap-plan-write
 ```
 
 ### 6. Write Chapters
 
 ```bash
 # Write based on outline and research
-/bookstrap:write
+/bookstrap-write
 ```
 
 ### 7. Edit Content
 
 ```bash
 # Check consistency and improve quality
-/bookstrap:edit
+/bookstrap-edit
 ```
 
 ### 8. Check Status
 
 ```bash
 # View project progress
-/bookstrap:status
+/bookstrap-status
 ```
 
 ## Configuration
@@ -173,15 +152,15 @@ See `bookstrap.schema.json` for all configuration options.
 
 | Command | Description |
 |---------|-------------|
-| `/bookstrap:init` | Initialize new book project with config and BRD template |
-| `/bookstrap:ingest` | Ingest sources (files, URLs, PDFs) into database |
-| `/bookstrap:plan-research` | Analyze BRD and generate research task list |
-| `/bookstrap:research` | Execute research tasks, fetch sources, fill knowledge gaps |
-| `/bookstrap:plan-write` | Generate chapter outline from research database |
-| `/bookstrap:write` | Write chapters using research and outline |
-| `/bookstrap:edit` | Check consistency, verify citations, improve quality |
-| `/bookstrap:status` | View progress, statistics, and knowledge graph |
-| `/bookstrap:query` | Query database with natural language or SurrealQL |
+| `/bookstrap-init` | Initialize new book project with config and BRD template |
+| `/bookstrap-ingest` | Ingest sources (files, URLs, PDFs) into database |
+| `/bookstrap-plan-research` | Analyze BRD and generate research task list |
+| `/bookstrap-research` | Execute research tasks, fetch sources, fill knowledge gaps |
+| `/bookstrap-plan-write` | Generate chapter outline from research database |
+| `/bookstrap-write` | Write chapters using research and outline |
+| `/bookstrap-edit` | Check consistency, verify citations, improve quality |
+| `/bookstrap-status` | View progress, statistics, and knowledge graph |
+| `/bookstrap-query` | Query database with natural language or SurrealQL |
 
 ## Architecture
 
@@ -273,13 +252,33 @@ python scripts/config_loader.py
 
 See `requirements.txt` for Python dependencies.
 
+## Project Structure
+
+```
+my-book-project/
+├── .claude/
+│   ├── agents/           # Agent definitions (researcher, writer, editor, etc.)
+│   ├── skills/           # Bookstrap skills and commands
+│   └── settings.json     # Claude Code project settings
+├── scripts/              # Python utilities and tools
+├── schema/               # SurrealDB schema definitions
+├── migrations/           # Database migration files
+├── templates/            # BRD and outline templates
+├── manuscript/           # Written sections (output)
+├── data/                 # SurrealDB data directory
+├── logs/                 # Edit reports and progress tracking
+├── CLAUDE.md             # Project context for Claude Code
+├── BRD.md                # Book Requirements Document (created on init)
+├── bookstrap.config.json # Project configuration
+└── docker-compose.yml    # SurrealDB container config
+```
+
 ## Contributing
 
 See [PRD.md](PRD.md) for architecture details and [docs/](docs/) for developer guides:
 
 - [docs/subagents.md](docs/subagents.md) — Agent configuration
 - [docs/skills.md](docs/skills.md) — Skill development
-- [Harness Plugin](https://github.com/mikkelkrogsholm/harness) — Orchestration pattern
 
 ## License
 

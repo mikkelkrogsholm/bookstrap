@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-test_ingest_workflow.py - Integration tests for /bookstrap:ingest workflow
+test_ingest_workflow.py - Integration tests for /bookstrap-ingest workflow
 
 Tests the complete ingestion workflow including:
 - File ingestion (text, PDF)

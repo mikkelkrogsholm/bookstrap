@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-test_init_workflow.py - Integration tests for /bookstrap:init workflow
+test_init_workflow.py - Integration tests for /bookstrap-init workflow
 
 Tests the complete initialization workflow including:
 - BRD creation from input

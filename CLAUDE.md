@@ -30,9 +30,19 @@ This file serves as persistent memory for Claude Code when working on this Books
 
 ```
 bookstrap/
-├── agents/           # Agent definitions (researcher, writer, editor, etc.)
-├── commands/         # Bookstrap commands (init, ingest, write, etc.)
-├── skills/           # Specialized skills (research, writing, editing, etc.)
+├── .claude/
+│   ├── agents/       # Agent definitions (researcher, writer, editor, etc.)
+│   ├── skills/       # Bookstrap commands and supporting skills
+│   │   ├── bookstrap-*/  # User-invocable commands (/bookstrap-init, etc.)
+│   │   ├── brd/          # BRD creation skill
+│   │   ├── corpus-analysis/
+│   │   ├── editing/
+│   │   ├── genres/       # Genre-specific skills
+│   │   ├── outlining/
+│   │   ├── research/
+│   │   ├── surrealdb/
+│   │   └── writing/
+│   └── settings.json
 ├── scripts/          # Python utilities and tools
 ├── schema/           # SurrealDB schema definitions
 ├── migrations/       # Database migration files
@@ -46,26 +56,26 @@ bookstrap/
 
 ### 1. Initialization
 ```
-/bookstrap:init → Creates BRD.md → Starts SurrealDB → Initializes schema
+/bookstrap-init → Creates BRD.md → Starts SurrealDB → Initializes schema
 ```
 
 ### 2. Research Workflow
 ```
-/bookstrap:ingest → Ingests sources
-/bookstrap:plan-research → Generates research tasks
-/bookstrap:research-path → Executes research tasks sequentially
+/bookstrap-ingest → Ingests sources
+/bookstrap-plan-research → Generates research tasks
+/bookstrap-research-path → Executes research tasks sequentially
 ```
 
 ### 3. Writing Workflow
 ```
-/bookstrap:outline → Creates section structure
-/bookstrap:plan-write → Generates write tasks
-/bookstrap:write-path → Writes sections sequentially (flags gaps)
+/bookstrap-outline → Creates section structure
+/bookstrap-plan-write → Generates write tasks
+/bookstrap-write-path → Writes sections sequentially (flags gaps)
 ```
 
 ### 4. Editing Workflow
 ```
-/bookstrap:edit-path → Reviews sections for consistency
+/bookstrap-edit-path → Reviews sections for consistency
 → Generates edit report with actionable feedback
 ```
 
@@ -126,8 +136,8 @@ When writer encounters missing knowledge:
 1. Create `knowledge_gap` record
 2. Mark task as `blocked`
 3. Report to user
-4. User runs `/bookstrap:plan-research` to generate research tasks
-5. User runs `/bookstrap:research-path` to resolve
+4. User runs `/bookstrap-plan-research` to generate research tasks
+5. User runs `/bookstrap-research-path` to resolve
 6. Writer task unblocked, can proceed
 
 ### Citation Tracking
@@ -141,16 +151,16 @@ Editor verifies citation coverage (minimum 2 citations per 1000 words)
 ## Development Guidelines
 
 ### When Adding Features
-1. Update relevant agent markdown file
+1. Update relevant agent markdown file in `.claude/agents/`
 2. Create Python utility in `scripts/` if needed
-3. Add command in `commands/` if user-facing
+3. Add skill in `.claude/skills/bookstrap-<name>/SKILL.md` if user-facing
 4. Update `bookstrap.schema.json` if config changes
 5. Create migration if schema changes
 6. Update this CLAUDE.md file
 
 ### When Debugging
 1. Check `claude-progress.txt` for recent changes
-2. Check database state with `/bookstrap:status`
+2. Check database state with `/bookstrap-status`
 3. Run consistency queries manually
 4. Check logs in `logs/` directory
 5. Verify configuration in `bookstrap.config.json`

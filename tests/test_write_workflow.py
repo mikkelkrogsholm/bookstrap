@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-test_write_workflow.py - Integration tests for /bookstrap:write workflow
+test_write_workflow.py - Integration tests for /bookstrap-write workflow
 
 Tests the complete writing workflow including:
 - Pre-write query execution
