@@ -85,6 +85,22 @@ Extract these entity types:
    - name: Name of the concept
    - description: Explanation of the concept and its relevance
 
+5. RELATIONSHIPS: Direct relationships between entities
+   - from_entity: Name of the source entity (character, location, concept)
+   - from_type: Type of source entity (character, location, event, concept)
+   - to_entity: Name of the target entity
+   - to_type: Type of target entity
+   - relationship_type: Type of relationship (e.g., "knows", "located_in", "caused_by", "related_to")
+   - description: Brief description of the relationship
+
+6. TIMELINE: Temporal sequence of events and dates
+   - event_name: Name of the event
+   - date: ISO 8601 date if specific (YYYY-MM-DD, YYYY-MM, or YYYY)
+   - date_type: "exact", "approximate", or "relative"
+   - sequence: Relative order (1, 2, 3, etc.)
+   - description: Brief description
+   - entities_involved: List of entity names involved
+
 Return ONLY valid JSON in this exact structure (no additional text):
 
 {
@@ -113,6 +129,26 @@ Return ONLY valid JSON in this exact structure (no additional text):
     {
       "name": "Concept Name",
       "description": "Description here"
+    }
+  ],
+  "relationships": [
+    {
+      "from_entity": "Entity A",
+      "from_type": "character",
+      "to_entity": "Entity B",
+      "to_type": "location",
+      "relationship_type": "lives_in",
+      "description": "Entity A lives in Entity B"
+    }
+  ],
+  "timeline": [
+    {
+      "event_name": "Event Name",
+      "date": "YYYY-MM-DD or null",
+      "date_type": "exact",
+      "sequence": 1,
+      "description": "What happened",
+      "entities_involved": ["Entity1", "Entity2"]
     }
   ]
 }
@@ -192,7 +228,7 @@ def extract_entities_with_llm(text: str, llm_command: Optional[str] = None) -> D
         entities = json.loads(json_match)
 
         # Validate structure
-        required_keys = ["characters", "locations", "events", "concepts"]
+        required_keys = ["characters", "locations", "events", "concepts", "relationships", "timeline"]
         for key in required_keys:
             if key not in entities:
                 entities[key] = []
@@ -226,7 +262,9 @@ def extract_from_text(text: str, llm_command: Optional[str] = None) -> Dict[str,
             "characters": len(entities["characters"]),
             "locations": len(entities["locations"]),
             "events": len(entities["events"]),
-            "concepts": len(entities["concepts"])
+            "concepts": len(entities["concepts"]),
+            "relationships": len(entities["relationships"]),
+            "timeline": len(entities["timeline"])
         }
 
         total = sum(counts.values())
@@ -318,7 +356,9 @@ def merge_entities(results: List[Dict[str, Any]]) -> Dict[str, Any]:
         "characters": {},
         "locations": {},
         "events": {},
-        "concepts": {}
+        "concepts": {},
+        "relationships": {},
+        "timeline": {}
     }
 
     for result in results:
@@ -358,12 +398,28 @@ def merge_entities(results: List[Dict[str, Any]]) -> Dict[str, Any]:
             if name not in merged["concepts"]:
                 merged["concepts"][name] = concept
 
+        # Merge relationships
+        for rel in entities.get("relationships", []):
+            # Use from+to+type as key to avoid duplicates
+            key = f"{rel['from_entity']}_{rel['relationship_type']}_{rel['to_entity']}"
+            if key not in merged["relationships"]:
+                merged["relationships"][key] = rel
+
+        # Merge timeline entries
+        for timeline_entry in entities.get("timeline", []):
+            # Use event_name + date as key
+            key = f"{timeline_entry['event_name']}_{timeline_entry.get('date', 'no-date')}"
+            if key not in merged["timeline"]:
+                merged["timeline"][key] = timeline_entry
+
     # Convert back to lists
     return {
         "characters": list(merged["characters"].values()),
         "locations": list(merged["locations"].values()),
         "events": list(merged["events"].values()),
-        "concepts": list(merged["concepts"].values())
+        "concepts": list(merged["concepts"].values()),
+        "relationships": list(merged["relationships"].values()),
+        "timeline": list(merged["timeline"].values())
     }
 
 
@@ -462,7 +518,9 @@ Examples:
                         "characters": len(merged["characters"]),
                         "locations": len(merged["locations"]),
                         "events": len(merged["events"]),
-                        "concepts": len(merged["concepts"])
+                        "concepts": len(merged["concepts"]),
+                        "relationships": len(merged["relationships"]),
+                        "timeline": len(merged["timeline"])
                     }
                 }
             else:
