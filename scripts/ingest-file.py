@@ -36,6 +36,13 @@ import urllib.request
 import urllib.parse
 from urllib.error import URLError, HTTPError
 
+# Try to import config_loader for consistent config handling
+try:
+    from config_loader import load_config as load_bookstrap_config, ConfigError
+    HAS_CONFIG_LOADER = True
+except ImportError:
+    HAS_CONFIG_LOADER = False
+
 # Color codes for terminal output
 RED = '\033[0;31m'
 GREEN = '\033[0;32m'
@@ -68,6 +75,9 @@ def load_config(config_path: Optional[str] = None) -> Dict:
     """
     Load configuration from bookstrap.config.json.
 
+    Uses config_loader if available for consistent config handling,
+    otherwise falls back to direct JSON loading.
+
     Looks for configuration in this order:
     1. Specified config_path
     2. ./bookstrap.config.json (project root)
@@ -83,7 +93,20 @@ def load_config(config_path: Optional[str] = None) -> Dict:
         FileNotFoundError: If no config file can be found
         json.JSONDecodeError: If config file is invalid JSON
     """
-    # Try specified path first
+    # Try using config_loader for consistent config handling
+    if HAS_CONFIG_LOADER:
+        try:
+            config_obj = load_bookstrap_config(config_path, validate_schema=False)
+            print_info(f"Loaded configuration using config_loader")
+            return config_obj.to_dict()
+        except ConfigError as e:
+            # If explicit path was given and failed, raise error
+            if config_path:
+                raise FileNotFoundError(f"Config file not found: {config_path}")
+            # Otherwise fall through to manual search
+            pass
+
+    # Manual config file search (fallback)
     if config_path:
         if not os.path.exists(config_path):
             raise FileNotFoundError(f"Config file not found: {config_path}")

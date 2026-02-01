@@ -37,7 +37,7 @@ Retrieve the next pending research task:
 
 ```bash
 # Query for next pending research task
-surreal sql --conn http://localhost:8000 \
+surreal sql --conn http://localhost:2665 \
   --user root --pass root \
   --ns bookstrap --db my_book \
   "SELECT * FROM task WHERE type = 'research' AND status = 'pending' ORDER BY priority DESC, created_at LIMIT 1;"

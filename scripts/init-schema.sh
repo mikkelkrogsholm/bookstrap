@@ -16,9 +16,11 @@ NC='\033[0m' # No Color
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 PROJECT_ROOT="$( cd "$SCRIPT_DIR/.." && pwd )"
 
+# Load configuration from config.sh
+source "$SCRIPT_DIR/config.sh"
+
 # Paths
 START_SURREAL_SCRIPT="$SCRIPT_DIR/start-surreal.sh"
-CONFIG_FILE="$PROJECT_ROOT/bookstrap.config.json"
 SCHEMA_FILE="$PROJECT_ROOT/schema/bookstrap.surql"
 
 echo "Initializing SurrealDB schema..."
@@ -36,37 +38,13 @@ if [ ! -f "$SCHEMA_FILE" ]; then
     exit 1
 fi
 
-# Check if config file exists, otherwise use template
-if [ ! -f "$CONFIG_FILE" ]; then
-    echo -e "${YELLOW}Warning: bookstrap.config.json not found, using template${NC}"
-    CONFIG_FILE="$PROJECT_ROOT/templates/bookstrap.config.json"
-
-    if [ ! -f "$CONFIG_FILE" ]; then
-        echo -e "${RED}Error: Template config file not found${NC}"
-        exit 1
-    fi
+# Check if config was loaded (CONFIG_FILE is set by config.sh)
+if [ -z "$CONFIG_FILE" ]; then
+    echo -e "${RED}Error: No configuration file found${NC}"
+    exit 1
 fi
 
-# Read configuration from bookstrap.config.json
-echo "Reading configuration from $(basename "$CONFIG_FILE")..."
-
-DB_HOST=$(jq -r '.surrealdb.host // "localhost"' "$CONFIG_FILE")
-DB_PORT=$(jq -r '.surrealdb.port // 8000' "$CONFIG_FILE")
-DB_NAMESPACE=$(jq -r '.surrealdb.namespace // "bookstrap"' "$CONFIG_FILE")
-DB_DATABASE=$(jq -r '.surrealdb.database // "my_book"' "$CONFIG_FILE")
-DB_USERNAME=$(jq -r '.surrealdb.username // "root"' "$CONFIG_FILE")
-DB_PASSWORD_ENV=$(jq -r '.surrealdb.password_env // "SURREALDB_PASSWORD"' "$CONFIG_FILE")
-
-# Get password from environment variable or use default
-if [ -n "$DB_PASSWORD_ENV" ] && [ -n "${!DB_PASSWORD_ENV}" ]; then
-    DB_PASSWORD="${!DB_PASSWORD_ENV}"
-else
-    # Default password for local development
-    DB_PASSWORD="root"
-fi
-
-DB_URL="http://${DB_HOST}:${DB_PORT}"
-
+echo "Using configuration from $(basename "$CONFIG_FILE")..."
 echo -e "${GREEN}✓${NC} Configuration loaded:"
 echo "  Database URL: $DB_URL"
 echo "  Namespace: $DB_NAMESPACE"

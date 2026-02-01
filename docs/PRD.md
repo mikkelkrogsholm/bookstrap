@@ -226,7 +226,7 @@ Bookstrap uses a `bookstrap.config.json` file for all settings. This file is cre
 
   "surrealdb": {
     "host": "localhost",
-    "port": 8000,
+    "port": 2665,
     "namespace": "bookstrap",
     "database": "my_book",
     "username": "root",
@@ -362,7 +362,7 @@ Configure the SurrealDB connection.
 ```bash
 # Start SurrealDB via Docker
 docker run -d --name surrealdb \
-  -p 8000:8000 \
+  -p 2665:8000 \
   -v ./data:/data \
   surrealdb/surrealdb:latest \
   start --user root --pass root file:/data/bookstrap.db
@@ -1317,7 +1317,7 @@ services:
     image: surrealdb/surrealdb:latest
     container_name: bookstrap-db
     ports:
-      - "8000:8000"
+      - "2665:8000"
     volumes:
       - ./data:/data
     command: start --user root --pass root file:/data/bookstrap.db

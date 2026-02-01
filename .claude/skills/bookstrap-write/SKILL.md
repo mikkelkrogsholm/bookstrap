@@ -32,7 +32,7 @@ Query the database to retrieve pending writing tasks respecting dependencies:
 
 ```bash
 # Query pending writing tasks
-surreal sql --conn http://localhost:8000 \
+surreal sql --conn http://localhost:2665 \
   --user root --pass root \
   --ns bookstrap --db <database-name> \
   --query "SELECT * FROM writing_task WHERE status = 'pending' AND blockedBy = [] ORDER BY priority DESC, sequence ASC;"
@@ -741,7 +741,7 @@ Possible solutions:
 ### Database connection lost
 
 ```
-Error: Cannot connect to SurrealDB at localhost:8000
+Error: Cannot connect to SurrealDB at localhost:2665
 Action: Writing paused, no progress lost
 ```
 

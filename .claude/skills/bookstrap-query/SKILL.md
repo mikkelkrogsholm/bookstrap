@@ -220,7 +220,7 @@ DB_NAME=$(echo $CONFIG | jq -r '.surrealdb.database')
 NAMESPACE=$(echo $CONFIG | jq -r '.surrealdb.namespace')
 
 # Execute query
-surreal sql --conn http://localhost:8000 \
+surreal sql --conn http://localhost:2665 \
   --user root --pass root \
   --ns $NAMESPACE --db $DB_NAME \
   --query "$CONSTRUCTED_QUERY"
@@ -425,7 +425,7 @@ Query execution uses settings from `bookstrap.config.json`:
 {
   "surrealdb": {
     "host": "localhost",
-    "port": 8000,
+    "port": 2665,
     "namespace": "bookstrap",
     "database": "my_book"
   },

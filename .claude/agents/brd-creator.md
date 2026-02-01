@@ -153,7 +153,7 @@ Once the BRD is complete:
 1. **Save to file**: Write the BRD to `BRD.md` in the project root
 2. **Store in database**: Execute a SurrealDB command to store the BRD:
    ```bash
-   surreal sql --endpoint http://localhost:8000 --namespace bookstrap --database [db-name] --username root --password [password] "CREATE brd SET content = '[escaped-content]', version = 1, created_at = time::now();"
+   surreal sql --endpoint http://localhost:2665 --namespace bookstrap --database [db-name] --username root --password [password] "CREATE brd SET content = '[escaped-content]', version = 1, created_at = time::now();"
    ```
 3. **Confirm completion**: Tell the user the BRD is ready and suggest next steps (typically `/bookstrap-ingest` to load initial research)
 

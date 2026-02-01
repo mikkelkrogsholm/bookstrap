@@ -49,6 +49,12 @@ except ImportError:
         "SurrealDB client not installed. Install with: pip install surrealdb"
     )
 
+try:
+    from config_loader import load_config as load_bookstrap_config, ConfigError
+except ImportError:
+    load_bookstrap_config = None
+    ConfigError = Exception
+
 
 class SurrealClientError(Exception):
     """Base exception for SurrealClient errors."""
@@ -97,13 +103,13 @@ class SurrealClient:
         self.db = None
         self._connected = False
 
-        # Load configuration
+        # Load configuration (prefer config_loader if available)
         config = self._load_config(config_path) if config_path else {}
         db_config = config.get('surrealdb', {})
 
         # Connection parameters (args override config)
         self.host = host or db_config.get('host', 'localhost')
-        self.port = port or db_config.get('port', 8000)
+        self.port = port or db_config.get('port', 2665)
         self.namespace = namespace or db_config.get('namespace', 'bookstrap')
         self.database = database or db_config.get('database', 'my_book')
         self.username = username or db_config.get('username', 'root')
@@ -116,7 +122,20 @@ class SurrealClient:
             self.password = os.getenv(password_env, 'root')
 
     def _load_config(self, config_path: str) -> Dict:
-        """Load configuration from JSON file."""
+        """Load configuration from JSON file.
+
+        Uses config_loader if available for consistent config handling,
+        otherwise falls back to direct JSON loading.
+        """
+        # Try using config_loader for consistent config handling
+        if load_bookstrap_config is not None:
+            try:
+                config = load_bookstrap_config(config_path, validate_schema=False)
+                return config.to_dict()
+            except ConfigError:
+                pass  # Fall back to direct loading
+
+        # Direct JSON loading fallback
         if not os.path.exists(config_path):
             raise FileNotFoundError(f"Config file not found: {config_path}")
 

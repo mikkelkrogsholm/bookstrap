@@ -34,6 +34,13 @@ import urllib.request
 import urllib.error
 import urllib.parse
 
+# Try to import config_loader for consistent config handling
+try:
+    from config_loader import load_config as load_bookstrap_config, ConfigError
+    HAS_CONFIG_LOADER = True
+except ImportError:
+    HAS_CONFIG_LOADER = False
+
 # Color codes for terminal output
 RED = '\033[0;31m'
 GREEN = '\033[0;32m'
@@ -63,39 +70,59 @@ def print_info(msg: str) -> None:
 
 
 def load_config(config_path: str) -> Dict[str, Any]:
-    """Load and validate configuration from JSON file."""
-    try:
-        with open(config_path, 'r') as f:
-            config = json.load(f)
+    """Load and validate configuration from JSON file.
 
-        # Validate required embeddings config
-        if 'embeddings' not in config:
-            print_error("Missing 'embeddings' section in config")
+    Uses config_loader if available for consistent config handling,
+    otherwise falls back to direct JSON loading.
+    """
+    # Try using config_loader for consistent config handling
+    if HAS_CONFIG_LOADER:
+        try:
+            config_obj = load_bookstrap_config(config_path, validate_schema=False)
+            config = config_obj.to_dict()
+        except ConfigError as e:
+            print_error(f"Configuration error: {e}")
+            sys.exit(1)
+        except Exception:
+            # Fall back to direct loading
+            config = _load_config_direct(config_path)
+    else:
+        config = _load_config_direct(config_path)
+
+    # Validate required embeddings config
+    if 'embeddings' not in config:
+        print_error("Missing 'embeddings' section in config")
+        sys.exit(1)
+
+    embeddings = config['embeddings']
+    required_fields = ['provider', 'model', 'dimensions']
+
+    for field in required_fields:
+        if field not in embeddings:
+            print_error(f"Missing required field 'embeddings.{field}' in config")
             sys.exit(1)
 
-        embeddings = config['embeddings']
-        required_fields = ['provider', 'model', 'dimensions']
+    # Validate provider-specific requirements
+    provider = embeddings['provider']
 
-        for field in required_fields:
-            if field not in embeddings:
-                print_error(f"Missing required field 'embeddings.{field}' in config")
-                sys.exit(1)
+    if provider in ['gemini', 'openai']:
+        if 'api_key_env' not in embeddings:
+            print_error(f"Provider '{provider}' requires 'api_key_env' in config")
+            sys.exit(1)
 
-        # Validate provider-specific requirements
-        provider = embeddings['provider']
+    if provider in ['ollama', 'lmstudio']:
+        if 'base_url' not in embeddings:
+            print_error(f"Provider '{provider}' requires 'base_url' in config")
+            sys.exit(1)
 
-        if provider in ['gemini', 'openai']:
-            if 'api_key_env' not in embeddings:
-                print_error(f"Provider '{provider}' requires 'api_key_env' in config")
-                sys.exit(1)
+    return config
 
-        if provider in ['ollama', 'lmstudio']:
-            if 'base_url' not in embeddings:
-                print_error(f"Provider '{provider}' requires 'base_url' in config")
-                sys.exit(1)
 
-        return config
-
+def _load_config_direct(config_path: str) -> Dict[str, Any]:
+    """Direct JSON config loading fallback."""
+    try:
+        with open(config_path, 'r') as f:
+            return json.load(f)
     except FileNotFoundError:
         print_error(f"Config file not found: {config_path}")
         sys.exit(1)

@@ -15,11 +15,14 @@ NC='\033[0m' # No Color
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 PROJECT_ROOT="$( cd "$SCRIPT_DIR/.." && pwd )"
 
+# Load configuration from config.sh
+source "$SCRIPT_DIR/config.sh"
+
 # Container name from docker-compose.yml
 CONTAINER_NAME="bookstrap-db"
 
-# Health check configuration
-HEALTH_CHECK_URL="http://localhost:8000/health"
+# Health check configuration (uses DB_URL from config.sh)
+HEALTH_CHECK_URL="${DB_URL}/health"
 MAX_WAIT_TIME=60  # seconds
 CHECK_INTERVAL=2  # seconds
 
@@ -84,11 +87,11 @@ echo "" # New line after dots
 
 if [ "$READY" = true ]; then
     echo -e "${GREEN}✓${NC} SurrealDB is ready and accepting connections"
-    echo -e "${GREEN}✓${NC} Database available at http://localhost:8000"
+    echo -e "${GREEN}✓${NC} Database available at ${DB_URL}"
     echo ""
     echo "Credentials:"
-    echo "  Username: root"
-    echo "  Password: root"
+    echo "  Username: ${DB_USERNAME}"
+    echo "  Password: (from \$SURREALDB_PASSWORD or default)"
     exit 0
 else
     echo -e "${RED}Error: SurrealDB failed to become ready within ${MAX_WAIT_TIME} seconds${NC}"

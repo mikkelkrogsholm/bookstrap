@@ -33,7 +33,7 @@ Start by reading the `BRD.md` file to understand:
 Execute SurrealQL queries to assess what's currently in the database. Use the SurrealDB CLI:
 
 ```bash
-surreal sql --endpoint http://localhost:8000 --namespace bookstrap --database [db-name] --username root --password [password] "[query]"
+surreal sql --endpoint http://localhost:2665 --namespace bookstrap --database [db-name] --username root --password [password] "[query]"
 ```
 
 #### Example Coverage Queries

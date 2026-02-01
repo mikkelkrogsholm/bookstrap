@@ -31,7 +31,7 @@ Query the database to retrieve unresolved knowledge gaps:
 
 ```bash
 # Query pending research tasks
-surreal sql --conn http://localhost:8000 \
+surreal sql --conn http://localhost:2665 \
   --user root --pass root \
   --ns bookstrap --db <database-name> \
   --query "SELECT * FROM knowledge_gap WHERE resolved = false ORDER BY priority DESC, created_at ASC;"

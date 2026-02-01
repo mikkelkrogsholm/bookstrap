@@ -33,7 +33,7 @@ Query for sections to review:
 
 ```bash
 # Get all draft sections in sequence
-surreal sql --endpoint http://localhost:8000 \
+surreal sql --endpoint http://localhost:2665 \
   --namespace bookstrap --database [db-name] \
   --username root --password [password] \
   "SELECT id, chapter, section, sequence, content, word_count, created_at
@@ -42,7 +42,7 @@ surreal sql --endpoint http://localhost:8000 \
    ORDER BY sequence;"
 
 # Or review specific chapter
-surreal sql --endpoint http://localhost:8000 \
+surreal sql --endpoint http://localhost:2665 \
   --namespace bookstrap --database [db-name] \
   --username root --password [password] \
   "SELECT id, section, sequence, content, word_count
@@ -77,7 +77,7 @@ Use graph queries to detect timeline violations:
 
 **Character State Violations** (character appears after death):
 ```bash
-surreal sql --endpoint http://localhost:8000 \
+surreal sql --endpoint http://localhost:2665 \
   --namespace bookstrap --database [db-name] \
   --username root --password [password] \
   "SELECT
@@ -92,7 +92,7 @@ surreal sql --endpoint http://localhost:8000 \
 
 **Location Introduction Violations** (location used before introduction):
 ```bash
-surreal sql --endpoint http://localhost:8000 \
+surreal sql --endpoint http://localhost:2665 \
   --namespace bookstrap --database [db-name] \
   --username root --password [password] \
   "SELECT
@@ -107,7 +107,7 @@ surreal sql --endpoint http://localhost:8000 \
 
 **Event Sequence Violations** (events out of chronological order):
 ```bash
-surreal sql --endpoint http://localhost:8000 \
+surreal sql --endpoint http://localhost:2665 \
   --namespace bookstrap --database [db-name] \
   --username root --password [password] \
   "SELECT
@@ -121,7 +121,7 @@ surreal sql --endpoint http://localhost:8000 \
 
 **Character Relationship Violations** (characters interact before meeting):
 ```bash
-surreal sql --endpoint http://localhost:8000 \
+surreal sql --endpoint http://localhost:2665 \
   --namespace bookstrap --database [db-name] \
   --username root --password [password] \
   "SELECT
@@ -141,7 +141,7 @@ Check for contradictions in factual claims across sections:
 
 **Uncited Factual Claims** (claims without source backing):
 ```bash
-surreal sql --endpoint http://localhost:8000 \
+surreal sql --endpoint http://localhost:2665 \
   --namespace bookstrap --database [db-name] \
   --username root --password [password] \
   "SELECT id, content, sequence
@@ -152,7 +152,7 @@ surreal sql --endpoint http://localhost:8000 \
 
 **Weak Citation Coverage** (insufficient source support):
 ```bash
-surreal sql --endpoint http://localhost:8000 \
+surreal sql --endpoint http://localhost:2665 \
   --namespace bookstrap --database [db-name] \
   --username root --password [password] \
   "SELECT
@@ -167,7 +167,7 @@ surreal sql --endpoint http://localhost:8000 \
 
 **Conflicting Information** (same concept, different descriptions):
 ```bash
-surreal sql --endpoint http://localhost:8000 \
+surreal sql --endpoint http://localhost:2665 \
   --namespace bookstrap --database [db-name] \
   --username root --password [password] \
   "SELECT
@@ -181,7 +181,7 @@ surreal sql --endpoint http://localhost:8000 \
 
 **Source Reliability Check** (verify high-reliability sources for key claims):
 ```bash
-surreal sql --endpoint http://localhost:8000 \
+surreal sql --endpoint http://localhost:2665 \
   --namespace bookstrap --database [db-name] \
   --username root --password [password] \
   "SELECT
@@ -200,7 +200,7 @@ Verify characters behave consistently with established traits:
 
 **Character Arc Tracking**:
 ```bash
-surreal sql --endpoint http://localhost:8000 \
+surreal sql --endpoint http://localhost:2665 \
   --namespace bookstrap --database [db-name] \
   --username root --password [password] \
   "SELECT
@@ -363,7 +363,7 @@ If invoked with instruction to apply fixes, use `Edit` tool to make corrections:
 
 Mark fixed sections:
 ```bash
-surreal sql --endpoint http://localhost:8000 \
+surreal sql --endpoint http://localhost:2665 \
   --namespace bookstrap --database [db-name] \
   --username root --password [password] \
   "UPDATE section:[id] SET status = 'edited', edited_at = time::now();"

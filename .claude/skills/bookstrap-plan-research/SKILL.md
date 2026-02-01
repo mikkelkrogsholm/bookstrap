@@ -31,7 +31,7 @@ Query the database to retrieve the Book Requirements Document:
 
 ```bash
 # Query BRD from database
-surreal sql --conn http://localhost:8000 \
+surreal sql --conn http://localhost:2665 \
   --user root --pass root \
   --ns bookstrap --db <database-name> \
   --query "SELECT * FROM brd ORDER BY version DESC LIMIT 1;"

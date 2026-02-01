@@ -29,25 +29,25 @@ Use SurrealDB to assess what's in the database:
 
 ```bash
 # Check source coverage by topic
-surreal sql --endpoint http://localhost:8000 \
+surreal sql --endpoint http://localhost:2665 \
   --namespace bookstrap --database [db-name] \
   --username root --password [password] \
   "SELECT name, count() as sources FROM concept<-supports<-source GROUP BY name;"
 
 # List all characters and their introduction status
-surreal sql --endpoint http://localhost:8000 \
+surreal sql --endpoint http://localhost:2665 \
   --namespace bookstrap --database [db-name] \
   --username root --password [password] \
   "SELECT name, description, introduced_in FROM character;"
 
 # Check timeline events
-surreal sql --endpoint http://localhost:8000 \
+surreal sql --endpoint http://localhost:2665 \
   --namespace bookstrap --database [db-name] \
   --username root --password [password] \
   "SELECT name, sequence, date FROM event ORDER BY sequence;"
 
 # Review locations
-surreal sql --endpoint http://localhost:8000 \
+surreal sql --endpoint http://localhost:2665 \
   --namespace bookstrap --database [db-name] \
   --username root --password [password] \
   "SELECT name, description, introduced FROM location;"

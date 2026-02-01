@@ -32,7 +32,7 @@ Query the database to retrieve completed sections for editing:
 
 ```bash
 # Query completed sections ready for editing
-surreal sql --conn http://localhost:8000 \
+surreal sql --conn http://localhost:2665 \
   --user root --pass root \
   --ns bookstrap --db <database-name> \
   --query "SELECT * FROM section WHERE status IN ['draft', 'complete'] ORDER BY chapter ASC, sequence ASC;"

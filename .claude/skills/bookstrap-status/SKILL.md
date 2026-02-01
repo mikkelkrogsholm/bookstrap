@@ -156,7 +156,7 @@ Recommendation logic based on current state:
 
 ```bash
 # Verify SurrealDB is running
-curl -s http://localhost:8000/health || echo "Database not running"
+curl -s http://localhost:2665/health || echo "Database not running"
 
 # If running, get version
 surreal version 2>/dev/null || echo "Unknown"
@@ -183,7 +183,7 @@ Execute SurrealDB queries to gather:
 - Relationship edge counts
 
 ```bash
-surreal sql --conn http://localhost:8000 \
+surreal sql --conn http://localhost:2665 \
   --user root --pass root \
   --ns bookstrap --db <database-name> \
   --query "<query-from-above>"
@@ -281,7 +281,7 @@ Read database connection settings from `bookstrap.config.json`:
 {
   "surrealdb": {
     "host": "localhost",
-    "port": 8000,
+    "port": 2665,
     "namespace": "bookstrap",
     "database": "my_book",
     "username": "root",

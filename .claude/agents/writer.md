@@ -42,7 +42,7 @@ Execute all queries specified in `metadata.pre_queries`. This retrieves the cont
 
 **Semantic Search** (find similar themes/passages):
 ```bash
-surreal sql --endpoint http://localhost:8000 \
+surreal sql --endpoint http://localhost:2665 \
   --namespace bookstrap --database [db-name] \
   --username root --password [password] \
   "SELECT content, ->cites->source.title FROM section
@@ -52,7 +52,7 @@ surreal sql --endpoint http://localhost:8000 \
 
 **Graph Query** (get character relationships):
 ```bash
-surreal sql --endpoint http://localhost:8000 \
+surreal sql --endpoint http://localhost:2665 \
   --namespace bookstrap --database [db-name] \
   --username root --password [password] \
   "SELECT ->knows->character.name,
@@ -63,7 +63,7 @@ surreal sql --endpoint http://localhost:8000 \
 
 **Timeline Check** (what's established before this point):
 ```bash
-surreal sql --endpoint http://localhost:8000 \
+surreal sql --endpoint http://localhost:2665 \
   --namespace bookstrap --database [db-name] \
   --username root --password [password] \
   "SELECT name, description, sequence FROM event
@@ -74,7 +74,7 @@ surreal sql --endpoint http://localhost:8000 \
 
 **Previous Context** (earlier sections in chapter):
 ```bash
-surreal sql --endpoint http://localhost:8000 \
+surreal sql --endpoint http://localhost:2665 \
   --namespace bookstrap --database [db-name] \
   --username root --password [password] \
   "SELECT content, sequence FROM section
@@ -88,14 +88,14 @@ Validate all expressions in `metadata.consistency_checks`:
 
 ```bash
 # Example: Verify character is alive
-surreal sql --endpoint http://localhost:8000 \
+surreal sql --endpoint http://localhost:2665 \
   --namespace bookstrap --database [db-name] \
   --username root --password [password] \
   "SELECT status FROM character:anna;"
 # Must return status != 'dead'
 
 # Example: Verify location introduced
-surreal sql --endpoint http://localhost:8000 \
+surreal sql --endpoint http://localhost:2665 \
   --namespace bookstrap --database [db-name] \
   --username root --password [password] \
   "SELECT introduced FROM location:safehouse;"
@@ -114,7 +114,7 @@ If required knowledge is missing:
 **When gap detected**:
 1. Create a knowledge gap record:
 ```bash
-surreal sql --endpoint http://localhost:8000 \
+surreal sql --endpoint http://localhost:2665 \
   --namespace bookstrap --database [db-name] \
   --username root --password [password] \
   "CREATE knowledge_gap SET
@@ -194,7 +194,7 @@ Execute all commands in `metadata.post_writes`:
 
 **Store Content**:
 ```bash
-surreal sql --endpoint http://localhost:8000 \
+surreal sql --endpoint http://localhost:2665 \
   --namespace bookstrap --database [db-name] \
   --username root --password [password] \
   "CREATE section SET
@@ -210,25 +210,25 @@ surreal sql --endpoint http://localhost:8000 \
 **Create Relationships**:
 ```bash
 # Character appears in section
-surreal sql --endpoint http://localhost:8000 \
+surreal sql --endpoint http://localhost:2665 \
   --namespace bookstrap --database [db-name] \
   --username root --password [password] \
   "RELATE character:anna->appears_in->section:[id];"
 
 # Section located in place
-surreal sql --endpoint http://localhost:8000 \
+surreal sql --endpoint http://localhost:2665 \
   --namespace bookstrap --database [db-name] \
   --username root --password [password] \
   "RELATE section:[id]->located_in->location:safehouse;"
 
 # Section cites sources
-surreal sql --endpoint http://localhost:8000 \
+surreal sql --endpoint http://localhost:2665 \
   --namespace bookstrap --database [db-name] \
   --username root --password [password] \
   "RELATE section:[id]->cites->source:[source-id];"
 
 # Event relationships
-surreal sql --endpoint http://localhost:8000 \
+surreal sql --endpoint http://localhost:2665 \
   --namespace bookstrap --database [db-name] \
   --username root --password [password] \
   "RELATE event:confrontation->follows->event:discovery;"

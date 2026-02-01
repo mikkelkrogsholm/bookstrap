@@ -160,7 +160,7 @@ Ingestion behavior is controlled by `bookstrap.config.json`:
   },
   "surrealdb": {
     "host": "localhost",
-    "port": 8000,
+    "port": 2665,
     "namespace": "bookstrap",
     "database": "my_book"
   }

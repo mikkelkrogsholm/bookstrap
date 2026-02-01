@@ -84,7 +84,7 @@ class TestInitWorkflow:
                 "target_word_count": 80000
             },
             "database": {
-                "host": "127.0.0.1:8000",
+                "host": "127.0.0.1:2665",
                 "namespace": "bookstrap",
                 "database": "test_project",
                 "user": "root",
@@ -164,7 +164,7 @@ class TestInitWorkflow:
         env_content = """# Bookstrap Environment Variables
 
 # Database Configuration
-SURREAL_HOST=127.0.0.1:8000
+SURREAL_HOST=127.0.0.1:2665
 SURREAL_NAMESPACE=bookstrap
 SURREAL_DATABASE=your_project
 SURREAL_USER=root
@@ -328,7 +328,7 @@ services:
   surrealdb:
     image: surrealdb/surrealdb:latest
     ports:
-      - "8000:8000"
+      - "2665:8000"
     volumes:
       - ./data:/data
     command: start --log trace --user root --pass root file:/data/bookstrap.db
@@ -340,7 +340,7 @@ services:
         assert docker_compose_path.exists()
         content = docker_compose_path.read_text()
         assert "surrealdb" in content
-        assert "8000:8000" in content
+        assert "2665:8000" in content
 
     def test_init_complete_workflow(self, temp_project_dir, sample_brd_input):
         """Test complete init workflow end-to-end."""
@@ -369,7 +369,7 @@ services:
 
         # 4. Create .env.example
         env_path = temp_project_dir / ".env.example"
-        env_path.write_text("SURREAL_HOST=127.0.0.1:8000\n")
+        env_path.write_text("SURREAL_HOST=127.0.0.1:2665\n")
 
         # 5. Create .gitignore
         gitignore_path = temp_project_dir / ".gitignore"

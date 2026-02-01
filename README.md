@@ -131,7 +131,7 @@ Edit `bookstrap.config.json` to customize:
   },
   "surrealdb": {
     "host": "localhost",
-    "port": 8000,
+    "port": 2665,
     "namespace": "bookstrap",
     "database": "my_book"
   },
