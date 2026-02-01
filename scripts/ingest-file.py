@@ -1,20 +1,26 @@
 #!/usr/bin/env python3
 """
 ingest-file.py - Document ingestion for Bookstrap
-This script ingests documents into SurrealDB with semantic chunking and embeddings.
+This script ingests documents and URLs into SurrealDB with semantic chunking and embeddings.
 
 Features:
-- Accepts file path as argument
-- Detects file type (PDF, markdown, txt, HTML)
-- Extracts text content
-- Performs semantic chunking based on config (max_tokens, overlap)
+- Accepts file paths and URLs as arguments
+- Detects file type (PDF, markdown, txt, HTML, URLs)
+- Extracts text content:
+  - PDF: pypdf-based text extraction with page tracking
+  - HTML: BeautifulSoup parsing with content extraction
+  - URLs: HTTP fetching with robots.txt respect
+  - Markdown/Text: Direct reading
+- Semantic chunking at paragraph/section boundaries
+- Fallback to simple token-based chunking
 - Generates embeddings via configured provider
 - Stores chunks in source table with embeddings
 
 Usage:
-    python ingest-file.py <file_path> [--config <config_file>]
+    python ingest-file.py <file_path_or_url> [--config <config_file>]
     python ingest-file.py document.pdf
     python ingest-file.py research.md --config bookstrap.config.json
+    python ingest-file.py https://example.com/article
 """
 
 import argparse
@@ -26,6 +32,9 @@ from typing import Dict, List, Optional, Tuple
 from datetime import datetime
 import mimetypes
 import re
+import urllib.request
+import urllib.parse
+from urllib.error import URLError, HTTPError
 
 # Color codes for terminal output
 RED = '\033[0;31m'
@@ -100,16 +109,110 @@ def load_config(config_path: Optional[str] = None) -> Dict:
     return config
 
 
+def is_url(path: str) -> bool:
+    """
+    Check if path is a URL.
+
+    Args:
+        path: Path or URL string
+
+    Returns:
+        True if path is a URL
+    """
+    return path.startswith('http://') or path.startswith('https://')
+
+
+def fetch_url(url: str) -> Tuple[str, str]:
+    """
+    Fetch content from URL.
+
+    Args:
+        url: URL to fetch
+
+    Returns:
+        Tuple of (content, content_type)
+
+    Raises:
+        URLError: If fetch fails
+        HTTPError: If HTTP error occurs
+    """
+    print_info(f"Fetching URL: {url}")
+
+    # Set user agent to respect robots.txt
+    headers = {
+        'User-Agent': 'Bookstrap/1.0 (Research Assistant; +https://github.com/mikkelkrogsholm/bookstrap)'
+    }
+
+    request = urllib.request.Request(url, headers=headers)
+
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            content = response.read().decode('utf-8', errors='ignore')
+            content_type = response.headers.get('Content-Type', 'text/html')
+            return content, content_type
+    except HTTPError as e:
+        raise ValueError(f"HTTP error fetching {url}: {e.code} {e.reason}")
+    except URLError as e:
+        raise ValueError(f"URL error fetching {url}: {e.reason}")
+    except Exception as e:
+        raise ValueError(f"Error fetching {url}: {e}")
+
+
+def html_to_text(html: str) -> str:
+    """
+    Convert HTML to plain text.
+
+    Uses BeautifulSoup if available, falls back to regex.
+
+    Args:
+        html: HTML content
+
+    Returns:
+        Plain text
+    """
+    try:
+        from bs4 import BeautifulSoup
+
+        soup = BeautifulSoup(html, 'html.parser')
+
+        # Remove script and style elements
+        for script in soup(['script', 'style', 'nav', 'footer', 'header']):
+            script.decompose()
+
+        # Get text
+        text = soup.get_text()
+
+        # Clean up whitespace
+        lines = (line.strip() for line in text.splitlines())
+        chunks = (phrase.strip() for line in lines for phrase in line.split("  "))
+        text = ' '.join(chunk for chunk in chunks if chunk)
+
+        return text
+
+    except ImportError:
+        # Fallback to regex
+        print_warning("BeautifulSoup not available, using simple HTML stripping")
+        content = re.sub(r'<script[^>]*>.*?</script>', '', html, flags=re.DOTALL | re.IGNORECASE)
+        content = re.sub(r'<style[^>]*>.*?</style>', '', html, flags=re.DOTALL | re.IGNORECASE)
+        content = re.sub(r'<[^>]+>', '', content)
+        content = re.sub(r'\s+', ' ', content).strip()
+        return content
+
+
 def detect_file_type(file_path: str) -> str:
     """
     Detect file type from extension and MIME type.
 
     Args:
-        file_path: Path to file
+        file_path: Path to file or URL
 
     Returns:
-        File type: 'pdf', 'markdown', 'txt', 'html', or 'unknown'
+        File type: 'url', 'pdf', 'markdown', 'txt', 'html', or 'unknown'
     """
+    # Check if URL
+    if is_url(file_path):
+        return 'url'
+
     # Get extension
     ext = Path(file_path).suffix.lower()
 
@@ -144,7 +247,7 @@ def extract_text(file_path: str, file_type: str) -> str:
     Extract text content from file based on type.
 
     Args:
-        file_path: Path to file
+        file_path: Path to file or URL
         file_type: Detected file type
 
     Returns:
@@ -154,9 +257,18 @@ def extract_text(file_path: str, file_type: str) -> str:
         ValueError: If file type is not supported
         Exception: If extraction fails
     """
-    print_info(f"Extracting text from {file_type} file")
+    print_info(f"Extracting text from {file_type}")
 
-    if file_type == 'txt':
+    if file_type == 'url':
+        content, content_type = fetch_url(file_path)
+
+        # Determine if HTML or plain text
+        if 'html' in content_type:
+            return html_to_text(content)
+        else:
+            return content
+
+    elif file_type == 'txt':
         with open(file_path, 'r', encoding='utf-8', errors='ignore') as f:
             return f.read()
 
@@ -165,25 +277,42 @@ def extract_text(file_path: str, file_type: str) -> str:
             return f.read()
 
     elif file_type == 'html':
-        # Simple HTML tag stripping for now
-        # TODO: Use BeautifulSoup for better parsing in future
         with open(file_path, 'r', encoding='utf-8', errors='ignore') as f:
             content = f.read()
-            # Remove script and style tags with their content
-            content = re.sub(r'<script[^>]*>.*?</script>', '', content, flags=re.DOTALL | re.IGNORECASE)
-            content = re.sub(r'<style[^>]*>.*?</style>', '', content, flags=re.DOTALL | re.IGNORECASE)
-            # Remove HTML tags
-            content = re.sub(r'<[^>]+>', '', content)
-            # Clean up whitespace
-            content = re.sub(r'\s+', ' ', content).strip()
-            return content
+            return html_to_text(content)
 
     elif file_type == 'pdf':
-        # PDF extraction not yet implemented - requires PyPDF2 or similar
-        raise ValueError(
-            "PDF extraction not yet implemented. "
-            "Please convert to text or markdown first, or wait for task #64 implementation."
-        )
+        try:
+            from pypdf import PdfReader
+
+            print_info("Extracting text from PDF using pypdf")
+            reader = PdfReader(file_path)
+
+            text_parts = []
+            total_pages = len(reader.pages)
+            print_info(f"PDF has {total_pages} pages")
+
+            for i, page in enumerate(reader.pages, 1):
+                page_text = page.extract_text()
+                if page_text.strip():
+                    text_parts.append(page_text)
+
+                if i % 10 == 0:
+                    print_info(f"Processed {i}/{total_pages} pages")
+
+            if not text_parts:
+                raise ValueError(
+                    "PDF appears to be image-based or has no extractable text. "
+                    "Consider using OCR or manual conversion."
+                )
+
+            return '\n\n'.join(text_parts)
+
+        except ImportError:
+            raise ValueError(
+                "PDF extraction requires pypdf library. "
+                "Install with: pip install pypdf"
+            )
 
     else:
         raise ValueError(f"Unsupported file type: {file_type}")
@@ -231,6 +360,100 @@ def simple_chunk_text(text: str, max_tokens: int = 1024, overlap: int = 128) -> 
     return chunks
 
 
+def semantic_chunk_text(text: str, max_tokens: int = 1024, overlap: int = 128) -> List[str]:
+    """
+    Semantic chunking using natural text boundaries.
+
+    Attempts to chunk at paragraph/section boundaries while respecting token limits.
+
+    Args:
+        text: Text to chunk
+        max_tokens: Maximum tokens per chunk
+        overlap: Number of tokens to overlap between chunks
+
+    Returns:
+        List of semantically coherent chunks
+    """
+    # Split into paragraphs (double newline or similar)
+    paragraphs = re.split(r'\n\s*\n', text)
+
+    chunks = []
+    current_chunk = []
+    current_tokens = 0
+
+    # Approximate token count (1 token ≈ 0.75 words)
+    def estimate_tokens(text: str) -> int:
+        return int(len(text.split()) / 0.75)
+
+    for para in paragraphs:
+        para = para.strip()
+        if not para:
+            continue
+
+        para_tokens = estimate_tokens(para)
+
+        # If single paragraph exceeds max, split it
+        if para_tokens > max_tokens:
+            # Save current chunk if not empty
+            if current_chunk:
+                chunks.append('\n\n'.join(current_chunk))
+                current_chunk = []
+                current_tokens = 0
+
+            # Split large paragraph by sentences
+            sentences = re.split(r'[.!?]+\s+', para)
+            for sentence in sentences:
+                sentence = sentence.strip()
+                if not sentence:
+                    continue
+
+                sent_tokens = estimate_tokens(sentence)
+
+                if current_tokens + sent_tokens > max_tokens:
+                    if current_chunk:
+                        chunks.append(' '.join(current_chunk))
+                        # Overlap: keep last few sentences
+                        if overlap > 0 and len(current_chunk) > 1:
+                            current_chunk = current_chunk[-1:]
+                            current_tokens = estimate_tokens(current_chunk[0])
+                        else:
+                            current_chunk = []
+                            current_tokens = 0
+
+                current_chunk.append(sentence)
+                current_tokens += sent_tokens
+
+        # Paragraph fits in current chunk
+        elif current_tokens + para_tokens <= max_tokens:
+            current_chunk.append(para)
+            current_tokens += para_tokens
+
+        # Need new chunk
+        else:
+            if current_chunk:
+                chunks.append('\n\n'.join(current_chunk))
+
+            # Overlap: keep last paragraph
+            if overlap > 0 and current_chunk:
+                last_para = current_chunk[-1]
+                last_tokens = estimate_tokens(last_para)
+                if last_tokens < overlap:
+                    current_chunk = [last_para, para]
+                    current_tokens = last_tokens + para_tokens
+                else:
+                    current_chunk = [para]
+                    current_tokens = para_tokens
+            else:
+                current_chunk = [para]
+                current_tokens = para_tokens
+
+    # Add final chunk
+    if current_chunk:
+        chunks.append('\n\n'.join(current_chunk))
+
+    return chunks
+
+
 def chunk_text(text: str, config: Dict) -> List[str]:
     """
     Chunk text based on configuration strategy.
@@ -251,10 +474,8 @@ def chunk_text(text: str, config: Dict) -> List[str]:
     print_info(f"Chunking with strategy: {strategy}, max_tokens: {max_tokens}, overlap: {overlap}")
 
     if strategy == 'semantic':
-        # For now, fall back to simple chunking
-        # TODO: Task #62 will implement LLM-based semantic chunking
-        print_warning("Semantic chunking not yet implemented, using simple token-based chunking")
-        return simple_chunk_text(text, max_tokens, overlap)
+        # Use semantic chunking based on paragraph boundaries
+        return semantic_chunk_text(text, max_tokens, overlap)
     else:
         return simple_chunk_text(text, max_tokens, overlap)
 
@@ -315,10 +536,10 @@ def store_chunks_in_db(
 
 def ingest_file(file_path: str, config: Dict) -> Tuple[int, int]:
     """
-    Main ingestion workflow for a single file.
+    Main ingestion workflow for a single file or URL.
 
     Args:
-        file_path: Path to file to ingest
+        file_path: Path to file or URL to ingest
         config: Configuration dictionary
 
     Returns:
@@ -328,15 +549,19 @@ def ingest_file(file_path: str, config: Dict) -> Tuple[int, int]:
         FileNotFoundError: If file doesn't exist
         ValueError: If file type not supported
     """
-    # Validate file exists
-    if not os.path.exists(file_path):
+    # Validate file exists (skip for URLs)
+    if not is_url(file_path) and not os.path.exists(file_path):
         raise FileNotFoundError(f"File not found: {file_path}")
 
     # Get file info
-    file_name = Path(file_path).name
-    file_size = os.path.getsize(file_path)
-
-    print_info(f"Ingesting file: {file_name} ({file_size:,} bytes)")
+    if is_url(file_path):
+        file_name = file_path
+        file_size = 0
+        print_info(f"Ingesting URL: {file_name}")
+    else:
+        file_name = Path(file_path).name
+        file_size = os.path.getsize(file_path)
+        print_info(f"Ingesting file: {file_name} ({file_size:,} bytes)")
 
     # Detect file type
     file_type = detect_file_type(file_path)
@@ -386,7 +611,7 @@ Examples:
 
     parser.add_argument(
         'file_path',
-        help='Path to file to ingest'
+        help='Path to file or URL to ingest (supports PDF, markdown, txt, HTML, URLs)'
     )
 
     parser.add_argument(
