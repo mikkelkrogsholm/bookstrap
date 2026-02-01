@@ -1,0 +1,156 @@
+{
+  "characters": [
+    {
+      "id": "character:anna_moreau",
+      "name": "Anna Moreau",
+      "description": "British-raised French expatriate, SOE wireless operator deployed to Lyon in 1943. Fluent in French, trained at Beaulieu. Protagonist of the story.",
+      "status": "alive",
+      "introduced_in": "section:ch1_sec1",
+      "embedding": [0.025, -0.018, 0.042, 0.001]
+    },
+    {
+      "id": "character:henri_dubois",
+      "name": "Henri Dubois",
+      "description": "Lyon resistance network leader, Anna's primary contact in occupied France. Experienced in clandestine operations.",
+      "status": "alive",
+      "introduced_in": null,
+      "embedding": [0.029, -0.021, 0.037, -0.003]
+    },
+    {
+      "id": "character:virginia_hall",
+      "name": "Virginia Hall",
+      "description": "Real historical SOE agent who coordinated operations in Lyon 1941-1942. American journalist cover, prosthetic leg, highly skilled operative.",
+      "status": "alive",
+      "introduced_in": null,
+      "embedding": [0.027, -0.019, 0.043, 0.004]
+    },
+    {
+      "id": "character:klaus_weber",
+      "name": "Klaus Weber",
+      "description": "Fictional Gestapo counter-intelligence officer hunting wireless operators in Lyon. Antagonist.",
+      "status": "alive",
+      "introduced_in": null,
+      "embedding": [0.018, -0.025, 0.031, -0.009]
+    }
+  ],
+  "locations": [
+    {
+      "id": "location:beaulieu",
+      "name": "Beaulieu SOE Training Facility",
+      "description": "SOE training facility in Hampshire, England, near the New Forest. Wireless operators trained here in Morse code, encryption, and radio procedures. Multiple country houses requisitioned for training use.",
+      "introduced": false,
+      "embedding": [0.032, -0.016, 0.039, 0.006]
+    },
+    {
+      "id": "location:lyon",
+      "name": "Lyon, France",
+      "description": "Strategic French city at confluence of Rhône and Saône rivers. Major resistance center during occupation. Site of Gestapo headquarters at Hôtel Terminus under Klaus Barbie.",
+      "introduced": false,
+      "embedding": [0.030, -0.020, 0.041, -0.002]
+    },
+    {
+      "id": "location:baker_street",
+      "name": "64 Baker Street, London",
+      "description": "SOE headquarters in London. Coordinated all special operations in occupied Europe. Radio handlers maintained contact with field agents from here.",
+      "introduced": false,
+      "embedding": [0.026, -0.017, 0.038, 0.003]
+    }
+  ],
+  "events": [
+    {
+      "id": "event:recruitment",
+      "name": "Anna's SOE Recruitment",
+      "description": "Anna Moreau recruited by SOE in London, summer 1942. Selected for wireless operator training due to French fluency and technical aptitude.",
+      "date": "1942-08-01T00:00:00Z",
+      "sequence": 1,
+      "embedding": [0.024, -0.019, 0.040, 0.002]
+    },
+    {
+      "id": "event:beaulieu_training",
+      "name": "Wireless Operator Training at Beaulieu",
+      "description": "Anna completes 12-week wireless operator course at Beaulieu. Achieves 25 WPM Morse proficiency, learns encryption and radio procedures.",
+      "date": "1942-09-01T00:00:00Z",
+      "sequence": 2,
+      "embedding": [0.028, -0.018, 0.042, 0.004]
+    },
+    {
+      "id": "event:deployment",
+      "name": "Parachute Drop into France",
+      "description": "Anna parachutes into occupied France near Lyon. Establishes contact with resistance network.",
+      "date": "1943-01-15T00:00:00Z",
+      "sequence": 3,
+      "embedding": [0.026, -0.020, 0.039, 0.001]
+    },
+    {
+      "id": "event:first_transmission",
+      "name": "First Wireless Transmission to London",
+      "description": "Anna's first operational transmission to Baker Street from Lyon safe house. Successfully establishes communication link.",
+      "date": "1943-02-15T22:00:00Z",
+      "sequence": 4,
+      "embedding": [0.025, -0.019, 0.041, 0.003]
+    },
+    {
+      "id": "event:network_compromise",
+      "name": "Lyon Resistance Network Compromise",
+      "description": "Gestapo crackdown results in multiple arrests of network members. Anna forced into hiding but continues transmissions.",
+      "date": "1943-10-01T00:00:00Z",
+      "sequence": 5,
+      "embedding": [0.022, -0.023, 0.036, -0.005]
+    }
+  ],
+  "concepts": [
+    {
+      "id": "concept:wireless_operator_tradecraft",
+      "name": "Wireless Operator Tradecraft",
+      "description": "SOE procedures for clandestine radio operations: 10-minute transmission limit, frequent location changes, security checks, encryption protocols, direction-finding evasion.",
+      "embedding": [0.027, -0.018, 0.040, 0.002]
+    },
+    {
+      "id": "concept:type_b_radio",
+      "name": "Type B Mark II Transceiver",
+      "description": "SOE wireless radio equipment. 3-7.5 MHz frequency range, 5-20 watts power, 32 pounds with batteries. Portable suitcase design for concealment.",
+      "embedding": [0.029, -0.017, 0.038, 0.005]
+    },
+    {
+      "id": "concept:direction_finding",
+      "name": "Radio Direction-Finding",
+      "description": "Gestapo technique for locating clandestine transmitters using mobile Funkpeilwagen vehicles. Required 15-20 minutes to triangulate transmission source.",
+      "embedding": [0.021, -0.024, 0.034, -0.008]
+    },
+    {
+      "id": "concept:resistance_network",
+      "name": "Lyon Resistance Networks",
+      "description": "Multiple networks operated in Lyon: Combat, Liberté, SOE-supported networks. Conducted intelligence gathering, sabotage, and escape route operations.",
+      "embedding": [0.030, -0.020, 0.039, -0.001]
+    }
+  ],
+  "knowledge_gaps": [
+    {
+      "id": "gap:safehouse_protocols",
+      "question": "What were SOE safe house protocols and rotation procedures in occupied cities?",
+      "context": "BRD requires details on how Anna maintains operational security while living undercover in Lyon. Need information on safe house selection, rotation frequency, security measures.",
+      "priority": "high",
+      "category": "operational_procedures",
+      "resolved": false,
+      "created_at": "2025-01-15T10:00:00Z"
+    },
+    {
+      "id": "gap:daily_life_lyon",
+      "question": "What were daily life conditions in occupied Lyon 1943 (rationing, curfews, identity checks)?",
+      "context": "Need authentic details for building realistic scenes of Anna's cover life. Rationing systems, curfew hours, German checkpoint procedures, identity paper requirements.",
+      "priority": "medium",
+      "category": "setting_details",
+      "resolved": false,
+      "created_at": "2025-01-15T10:15:00Z"
+    },
+    {
+      "id": "gap:pyrenees_escape",
+      "question": "What were typical escape routes across Pyrenees to Spain for SOE agents?",
+      "context": "Act III requires Anna's escape via Pyrenees. Need details on routes, guides, timing, challenges, Spanish reception procedures.",
+      "priority": "medium",
+      "category": "plot_event",
+      "resolved": false,
+      "created_at": "2025-01-15T10:30:00Z"
+    }
+  ]
+}

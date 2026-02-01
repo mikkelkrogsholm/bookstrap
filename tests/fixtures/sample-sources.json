@@ -1,0 +1,72 @@
+[
+  {
+    "id": "source:soe_manual",
+    "title": "SOE Training Manual: Wireless Operator Procedures",
+    "url": "https://nationalarchives.gov.uk/soe/training/wireless",
+    "author": "Special Operations Executive",
+    "publication": "UK National Archives",
+    "published_date": "1942-06-01",
+    "source_type": "primary",
+    "reliability": "high",
+    "reliability_score": 10,
+    "content": "WIRELESS OPERATOR TRAINING - BEAULIEU FACILITY\n\nRecruitement and Selection:\nCandidates for wireless operator positions must demonstrate:\n- Fluency in target language (French, Dutch, Norwegian, etc.)\n- Morse code proficiency minimum 20 words per minute\n- Ability to memorize complex encryption keys\n- Psychological resilience under stress\n\nTraining Curriculum (12 weeks):\nWeek 1-3: Morse code training, reaching 25+ WPM proficiency\nWeek 4-6: Encryption and decryption procedures using one-time pads\nWeek 7-9: Radio equipment operation (Type B Mark II transceiver)\nWeek 10-11: Direction-finding evasion techniques\nWeek 12: Field exercises under simulated operational conditions\n\nEquipment:\nType B Mark II Transceiver (\"B2\")\n- Frequency range: 3-7.5 MHz\n- Power output: 5-20 watts\n- Dimensions: 10x8x6 inches (fits in small suitcase)\n- Weight: 32 pounds with batteries\n- Transmission time: Limit to 10 minutes to avoid direction-finding\n\nOperational Procedures:\n1. Establish scheduled transmission times (skeds) with London\n2. Change transmission locations frequently\n3. Never transmit from same location more than 3 times\n4. Encode messages using one-time pad before transmission\n5. Destroy used cipher pages immediately\n6. Monitor for German direction-finding vehicles\n\nSecurity Protocols:\n- Security checks: Deliberate errors in message format to confirm non-coerced transmission\n- Capture protocols: Agents instructed to avoid capture at all costs\n- Equipment destruction: Procedures for destroying radio if compromised\n\nBeaulieu Facility Location:\nLocated in Hampshire, England, near the New Forest. The facility comprises several country houses requisitioned for SOE use. Wireless operators trained separately from other agent categories to maintain security compartmentalization.",
+    "chunk_count": 1,
+    "embedding": [0.023, -0.015, 0.041, 0.002]
+  },
+  {
+    "id": "source:lyon_resistance",
+    "title": "The Resistance in Lyon 1940-1944",
+    "url": "https://example.com/lyon-resistance-history",
+    "author": "Dr. Marie Laurent",
+    "publication": "Journal of French Historical Studies",
+    "published_date": "2018-03-15",
+    "source_type": "secondary",
+    "reliability": "high",
+    "reliability_score": 9,
+    "content": "Lyon emerged as a crucial center of French Resistance activity during the German occupation (1940-1944). The city's strategic location at the confluence of the Rhône and Saône rivers, its industrial capacity, and its proximity to the Swiss border made it vital for both occupiers and resisters.\n\nKey Resistance Networks in Lyon:\n\n1. Combat Network (1940-1944)\nFounded by Henri Frenay, Combat became one of the largest resistance organizations. In Lyon, the network:\n- Published clandestine newspaper 'Combat'\n- Conducted intelligence gathering on German military installations\n- Organized escape routes for Allied airmen\n- Coordinated with SOE agents from London\n\n2. Liberté Network (1941-1943)\nSmaller but highly effective network led by Raymond Aubrac:\n- Specialized in railway sabotage\n- Maintained wireless contact with Free French in London\n- Suffered heavy losses in 1943 Gestapo crackdown\n\n3. SOE-Supported Networks (1942-1944)\nBritish Special Operations Executive established multiple networks:\n- Virginia Hall coordinated activities from Lyon (1941-1942)\n- Wireless operators provided crucial communication link to London\n- Supplied weapons and explosives for sabotage operations\n\nGerman Counter-Intelligence Response:\nThe Lyon Gestapo, under Klaus Barbie (arrived 1942), employed aggressive tactics:\n- Radio direction-finding vehicles to locate clandestine transmitters\n- Infiltration of resistance networks using double agents\n- Brutal interrogation methods at Gestapo headquarters (Hôtel Terminus)\n- Mass arrests in 1943 severely damaged resistance capabilities\n\nDaily Life and Resistance:\nResistance members maintained civilian cover:\n- Many operated from legitimate businesses\n- Safe houses rotated frequently to avoid detection\n- Identity papers were frequently forged\n- Rationing and curfews complicated operations but also created opportunities\n\nNetwork Collapse (1943):\nA series of arrests in spring and summer 1943:\n- Multiple wireless operators captured\n- Network leaders forced into hiding or escape\n- Operations severely curtailed until late 1943\n- Recovery only achieved with new personnel from London\n\nSignificance:\nLyon's resistance demonstrated both the potential and vulnerabilities of clandestine networks. The city's liberation in September 1944 owed much to resistance intelligence and sabotage efforts.",
+    "chunk_count": 1,
+    "embedding": [0.031, -0.022, 0.038, -0.007]
+  },
+  {
+    "id": "source:virginia_hall",
+    "title": "Virginia Hall: SOE Agent in Lyon",
+    "url": "https://iwm.org.uk/virginia-hall",
+    "author": "Imperial War Museum",
+    "publication": "Imperial War Museum",
+    "published_date": "2020-05-10",
+    "source_type": "secondary",
+    "reliability": "high",
+    "reliability_score": 9,
+    "content": "Virginia Hall (1906-1982) was one of the most successful Allied agents of World War II. Despite having a prosthetic leg (result of a hunting accident), she became a legendary SOE operative.\n\nLyon Operations (1941-1942):\n- Operated under cover as a journalist for the New York Post\n- Coordinated escape routes for Allied airmen shot down over France\n- Established safe houses and resistance contacts throughout the region\n- Maintained radio contact with London (using network operators, not personal transmission)\n- Helped coordinate parachute drops of weapons and supplies\n\nMethodology:\n- Built extensive network of contacts (farmers, business owners, clergy)\n- Used her American citizenship as cover (before US entry into war)\n- Maintained multiple safe houses across Lyon\n- Trained local resistance members in security protocols\n\nEscape to Spain (1942):\n- Gestapo identified her as dangerous operative\n- Forced to flee France via Pyrenees crossing in winter\n- Despite prosthetic leg, successfully made arduous mountain journey\n- Continued operations from Spain, then later from London\n\nLegacy:\n- Only civilian woman awarded Distinguished Service Cross by US\n- Also received British honors for her service\n- Her network facilitated escape of hundreds of Allied personnel\n- Provided crucial intelligence on German military movements\n\nPersonality and Skills:\n- Fluent French speaker with excellent accent\n- Calm under pressure, able to think quickly in dangerous situations\n- Strong rapport-building skills across social classes\n- Meticulous attention to security protocols",
+    "chunk_count": 1,
+    "embedding": [0.028, -0.019, 0.044, 0.005]
+  },
+  {
+    "id": "source:gestapo_methods",
+    "title": "Gestapo Counter-Intelligence in Occupied France",
+    "url": "https://example.com/gestapo-techniques",
+    "author": "Dr. Hans Mueller",
+    "publication": "European History Quarterly",
+    "published_date": "2019-07-20",
+    "source_type": "secondary",
+    "reliability": "medium",
+    "reliability_score": 7,
+    "content": "The Gestapo's Funkabwehr (radio defense) units employed sophisticated techniques to locate and neutralize Allied wireless operators in occupied France.\n\nDirection-Finding Technology:\nMobile detection units (Funkpeilwagen) could:\n- Detect radio transmissions within 30-kilometer radius\n- Triangulate transmission source using multiple vehicles\n- Locate transmitter to within 100-meter accuracy in urban areas\n- Typically required 15-20 minutes to achieve accurate fix\n\nOperational Tactics:\n1. Passive Monitoring Phase:\n   - Listen for recurring transmission patterns\n   - Identify scheduled transmission times (skeds)\n   - Map transmission locations over time\n   - Build profile of operator's habits and patterns\n\n2. Active Detection Phase:\n   - Deploy multiple direction-finding vehicles\n   - Converge on transmission source\n   - Coordinate with ground teams for final approach\n   - Attempt to capture operator mid-transmission\n\n3. Exploitation Phase:\n   - Capture radio equipment and cipher materials\n   - Interrogate operator for security checks and schedules\n   - Attempt 'radio games' (Funkspiel) - impersonate captured operator\n   - Feed false intelligence to London\n\nCountermeasures SOE Taught:\n- Transmit for less than 10 minutes\n- Change locations frequently (never same site 3+ times)\n- Vary transmission times\n- Use security checks (deliberate errors) to signal coercion\n- Destroy equipment and ciphers if capture imminent\n\nEffectiveness:\nBy 1943, Gestapo had achieved notable successes:\n- Estimated 50% of SOE wireless operators in France captured or killed\n- Multiple network compromises via captured radios\n- 'Radio games' deceived London in several cases\n\nHowever, skilled operators following protocols could evade detection indefinitely.",
+    "chunk_count": 1,
+    "embedding": [0.019, -0.027, 0.033, -0.011]
+  },
+  {
+    "id": "source:wikipedia_soe",
+    "title": "Special Operations Executive - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Special_Operations_Executive",
+    "author": "Wikipedia Contributors",
+    "publication": "Wikipedia",
+    "published_date": "2024-12-01",
+    "source_type": "tertiary",
+    "reliability": "low",
+    "reliability_score": 4,
+    "content": "The Special Operations Executive (SOE) was a British World War II organisation. It was officially formed on 22 July 1940 under Minister of Economic Warfare Hugh Dalton, from the amalgamation of three existing secret organisations. Its purpose was to conduct espionage, sabotage and reconnaissance in occupied Europe (and later, also in occupied Southeast Asia) against the Axis powers, and to aid local resistance movements.\n\nOrganisation:\nSOE operated from headquarters at 64 Baker Street, London. The organisation was divided into geographical sections:\n- F Section: Operations in France (independent from Free French)\n- RF Section: Operations coordinated with Free French\n- Other sections for Netherlands, Belgium, Norway, Denmark, etc.\n\nTraining:\nAgents underwent extensive training:\n- Preliminary schools for assessment\n- Paramilitary training in Scotland\n- Parachute training\n- Specialized training (wireless operation, demolitions, etc.) at facilities like Beaulieu\n\nNotable Operations:\n- Support for French Resistance\n- Operations in Norway (heavy water sabotage)\n- Support for Yugoslav partisans\n- Operations in Greece and Italy\n\nNotable Agents:\n- Odette Sansom - captured and survived concentration camp\n- Violette Szabo - captured and executed\n- Noor Inayat Khan - wireless operator, captured and executed\n- Virginia Hall - American operative in France\n\nCasualties:\nSOE suffered heavy casualties, particularly among agents in occupied Europe. Many were captured by the Gestapo and executed.\n\nThe organisation was dissolved in January 1946, with its functions absorbed by the Secret Intelligence Service (MI6).",
+    "chunk_count": 1,
+    "embedding": [0.015, -0.012, 0.029, 0.008]
+  }
+]
