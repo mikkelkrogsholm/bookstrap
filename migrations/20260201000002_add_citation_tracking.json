@@ -1,0 +1,12 @@
+{
+  "version": "20260201000002",
+  "name": "add_citation_tracking",
+  "description": "Add citation_map field to sections for detailed citation tracking",
+  "created_at": "2026-02-01T00:00:02Z",
+  "up": [
+    "DEFINE FIELD citation_map ON TABLE section TYPE object;"
+  ],
+  "down": [
+    "REMOVE FIELD citation_map ON TABLE section;"
+  ]
+}

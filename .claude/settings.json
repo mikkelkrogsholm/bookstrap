@@ -1,0 +1,199 @@
+{
+  "permissions": {
+    "description": "Permission configuration for Bookstrap Claude Code integration",
+
+    "file_operations": {
+      "allow_write": [
+        "manuscript/**",
+        "logs/**",
+        "migrations/**",
+        "data/**",
+        "*.md",
+        "*.json",
+        "*.py"
+      ],
+      "deny_write": [
+        ".git/**",
+        ".env"
+      ],
+      "allow_delete": [
+        "manuscript/*/section-*.md",
+        "logs/*.md",
+        "data/bookstrap.db/*.log"
+      ],
+      "deny_delete": [
+        "BRD.md",
+        "bookstrap.config.json",
+        ".env",
+        "schema/**"
+      ]
+    },
+
+    "bash_commands": {
+      "allowed_commands": [
+        "surreal",
+        "python",
+        "python3",
+        "git",
+        "ls",
+        "cat",
+        "grep",
+        "find",
+        "mkdir",
+        "cp",
+        "mv"
+      ],
+      "require_confirmation": [
+        "rm",
+        "git push",
+        "git reset --hard",
+        "DROP TABLE",
+        "DELETE FROM"
+      ],
+      "dangerous_commands": [
+        "rm -rf",
+        "format",
+        "sudo"
+      ]
+    },
+
+    "database": {
+      "allow_queries": true,
+      "allow_writes": true,
+      "require_confirmation_for": [
+        "DROP TABLE",
+        "DELETE",
+        "REMOVE TABLE",
+        "REMOVE INDEX"
+      ],
+      "backup_before": [
+        "migration",
+        "schema_change",
+        "bulk_delete"
+      ]
+    },
+
+    "git": {
+      "allow_commit": true,
+      "allow_branch": true,
+      "allow_push": false,
+      "require_confirmation_for_push": true,
+      "auto_commit_after": [
+        "write_section",
+        "ingest_source",
+        "edit_complete"
+      ],
+      "commit_message_format": "[bookstrap] {action}: {description}\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>"
+    },
+
+    "web_access": {
+      "researcher_agent": {
+        "allow_search": true,
+        "allow_fetch": true,
+        "rate_limit_per_minute": 10,
+        "allowed_search_providers": [
+          "tavily",
+          "brave",
+          "serper"
+        ]
+      },
+      "writer_agent": {
+        "allow_search": false,
+        "allow_fetch": false,
+        "note": "Writer agent has NO web access by design - must flag gaps instead"
+      },
+      "editor_agent": {
+        "allow_search": false,
+        "allow_fetch": false
+      }
+    },
+
+    "api_keys": {
+      "openai_api_key": {
+        "required_for": ["embedding_generation"],
+        "env_var": "OPENAI_API_KEY",
+        "optional_alternative": "OLLAMA_HOST"
+      },
+      "tavily_api_key": {
+        "required_for": ["web_search"],
+        "env_var": "TAVILY_API_KEY",
+        "optional_alternative": "BRAVE_API_KEY"
+      }
+    },
+
+    "agent_restrictions": {
+      "writer": {
+        "max_sections_per_invocation": 1,
+        "required_checks": [
+          "pre_write_consistency",
+          "knowledge_coverage"
+        ],
+        "must_commit": true,
+        "can_access_web": false
+      },
+      "researcher": {
+        "max_sources_per_invocation": 1,
+        "required_checks": [
+          "source_reliability"
+        ],
+        "must_commit": true,
+        "can_access_web": true
+      },
+      "editor": {
+        "can_auto_fix": false,
+        "must_generate_report": true,
+        "can_update_sections": false
+      }
+    },
+
+    "safety": {
+      "backup_before_destructive_operations": true,
+      "verify_checksums_on_restore": true,
+      "require_brd_before_writing": true,
+      "prevent_unsourced_claims": true
+    }
+  },
+
+  "workflow_defaults": {
+    "init": {
+      "create_brd": true,
+      "start_database": true,
+      "initialize_schema": true
+    },
+    "research": {
+      "min_source_reliability": "medium",
+      "max_sources_per_task": 3,
+      "require_entity_extraction": true
+    },
+    "writing": {
+      "require_outline_first": true,
+      "min_citations_per_1000_words": 2,
+      "check_consistency_before_writing": true,
+      "flag_gaps_instead_of_inventing": true
+    },
+    "editing": {
+      "default_mode": "standard",
+      "generate_report": true,
+      "verify_timeline_consistency": true,
+      "verify_citation_coverage": true
+    }
+  },
+
+  "notifications": {
+    "notify_on": [
+      "knowledge_gap_detected",
+      "consistency_violation",
+      "migration_required",
+      "backup_recommended"
+    ],
+    "slack_webhook": null,
+    "email_notifications": false
+  },
+
+  "experimental": {
+    "auto_resolve_simple_gaps": false,
+    "ai_assisted_editing": false,
+    "parallel_section_writing": false,
+    "note": "Experimental features disabled by default for safety"
+  }
+}

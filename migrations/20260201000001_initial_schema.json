@@ -1,0 +1,44 @@
+{
+  "version": "20260201000001",
+  "name": "initial_schema",
+  "description": "Initial database schema for Bookstrap",
+  "created_at": "2026-02-01T00:00:01Z",
+  "up": [
+    "DEFINE TABLE section SCHEMAFULL;",
+    "DEFINE FIELD content ON TABLE section TYPE string;",
+    "DEFINE FIELD embedding ON TABLE section TYPE array;",
+    "DEFINE FIELD chapter ON TABLE section TYPE int;",
+    "DEFINE FIELD sequence ON TABLE section TYPE int;",
+    "DEFINE FIELD word_count ON TABLE section TYPE int;",
+    "DEFINE FIELD status ON TABLE section TYPE string;",
+    "DEFINE FIELD created_at ON TABLE section TYPE datetime;",
+    "DEFINE INDEX section_sequence ON TABLE section COLUMNS chapter, sequence UNIQUE;",
+
+    "DEFINE TABLE character SCHEMAFULL;",
+    "DEFINE FIELD name ON TABLE character TYPE string;",
+    "DEFINE FIELD description ON TABLE character TYPE string;",
+    "DEFINE FIELD embedding ON TABLE character TYPE array;",
+    "DEFINE FIELD status ON TABLE character TYPE string;",
+    "DEFINE FIELD introduced ON TABLE character TYPE bool DEFAULT false;",
+    "DEFINE INDEX character_name ON TABLE character COLUMNS name UNIQUE;",
+
+    "DEFINE TABLE knowledge_gap SCHEMAFULL;",
+    "DEFINE FIELD question ON TABLE knowledge_gap TYPE string;",
+    "DEFINE FIELD context ON TABLE knowledge_gap TYPE string;",
+    "DEFINE FIELD resolved ON TABLE knowledge_gap TYPE bool DEFAULT false;",
+    "DEFINE FIELD created_at ON TABLE knowledge_gap TYPE datetime;",
+    "DEFINE FIELD resolved_at ON TABLE knowledge_gap TYPE datetime;",
+
+    "DEFINE TABLE task SCHEMAFULL;",
+    "DEFINE FIELD type ON TABLE task TYPE string;",
+    "DEFINE FIELD status ON TABLE task TYPE string;",
+    "DEFINE FIELD priority ON TABLE task TYPE int;",
+    "DEFINE FIELD created_at ON TABLE task TYPE datetime;"
+  ],
+  "down": [
+    "REMOVE TABLE section;",
+    "REMOVE TABLE character;",
+    "REMOVE TABLE knowledge_gap;",
+    "REMOVE TABLE task;"
+  ]
+}
