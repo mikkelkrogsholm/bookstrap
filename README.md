@@ -155,12 +155,17 @@ See `bookstrap.schema.json` for all configuration options.
 | `/bookstrap-init` | Initialize new book project with config and BRD template |
 | `/bookstrap-ingest` | Ingest sources (files, URLs, PDFs) into database |
 | `/bookstrap-plan-research` | Analyze BRD and generate research task list |
-| `/bookstrap-research` | Execute research tasks, fetch sources, fill knowledge gaps |
+| `/bookstrap-research` | Execute a single research task |
+| `/bookstrap-research-path` | Execute all research tasks sequentially |
 | `/bookstrap-plan-write` | Generate chapter outline from research database |
-| `/bookstrap-write` | Write chapters using research and outline |
-| `/bookstrap-edit` | Check consistency, verify citations, improve quality |
+| `/bookstrap-write` | Write a single section using research |
+| `/bookstrap-write-path` | Write all sections sequentially |
+| `/bookstrap-edit` | Edit a single section for consistency |
+| `/bookstrap-edit-path` | Edit all sections sequentially |
 | `/bookstrap-status` | View progress, statistics, and knowledge graph |
 | `/bookstrap-query` | Query database with natural language or SurrealQL |
+| `/bookstrap-export-project` | Export project to portable formats |
+| `/bookstrap-archive-project` | Create backup archive of entire project |
 
 ## Architecture
 
@@ -259,6 +264,9 @@ my-book-project/
 ├── .claude/
 │   ├── agents/           # Agent definitions (researcher, writer, editor, etc.)
 │   ├── skills/           # Bookstrap skills and commands
+│   │   ├── bookstrap-*/  # User-invocable commands (/bookstrap-init, etc.)
+│   │   ├── genres/       # Genre-specific writing skills
+│   │   └── .../          # Supporting skills (research, writing, editing, etc.)
 │   └── settings.json     # Claude Code project settings
 ├── scripts/              # Python utilities and tools
 ├── schema/               # SurrealDB schema definitions

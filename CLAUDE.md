@@ -35,10 +35,13 @@ bookstrap/
 │   ├── skills/       # Bookstrap commands and supporting skills
 │   │   ├── bookstrap-*/  # User-invocable commands (/bookstrap-init, etc.)
 │   │   ├── brd/          # BRD creation skill
+│   │   ├── character-arc/
 │   │   ├── corpus-analysis/
 │   │   ├── editing/
+│   │   ├── fact-check/
 │   │   ├── genres/       # Genre-specific skills
 │   │   ├── outlining/
+│   │   ├── pacing-analysis/
 │   │   ├── research/
 │   │   ├── surrealdb/
 │   │   └── writing/
@@ -68,8 +71,7 @@ bookstrap/
 
 ### 3. Writing Workflow
 ```
-/bookstrap-outline → Creates section structure
-/bookstrap-plan-write → Generates write tasks
+/bookstrap-plan-write → Creates section structure and generates write tasks
 /bookstrap-write-path → Writes sections sequentially (flags gaps)
 ```
 
