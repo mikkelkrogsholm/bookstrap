@@ -1,3 +1,8 @@
+---
+name: outlining
+description: Outline creation patterns for fiction and nonfiction book structures, including chapter breakdowns, scene planning, and narrative arc mapping.
+---
+
 # Outlining Skill
 
 ## Purpose

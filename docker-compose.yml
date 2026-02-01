@@ -10,10 +10,10 @@ services:
     # Container name for easy reference
     container_name: bookstrap-db
 
-    # Expose port 8000 for HTTP connections
+    # Expose port 2665 (BOOK on numpad) for HTTP connections
     # Format: host_port:container_port
     ports:
-      - "8000:8000"
+      - "2665:8000"
 
     # Mount local data directory for persistence
     # This ensures data survives container restarts

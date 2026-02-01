@@ -1,3 +1,8 @@
+---
+name: writing
+description: Grounded prose composition workflow including pre-write queries, consistency checks, and post-write entity extraction for database-backed writing.
+---
+
 # Writing Skill
 
 ## Purpose
